@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#141519"/>
+  <!-- Open Tutoring Book (centered within 68% safe zone) -->
+  <!-- Left Page (Pastel Sky Blue) -->
+  <path d="M116 156 C116 140 130 128 146 131 L244 149 C251 150 256 157 256 164 L256 346 C256 353 249 358 242 356 L138 336 C125 333 116 322 116 309 Z" fill="#BCE6F8"/>
+  <path d="M148 186 L224 200" stroke="#141519" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+  <path d="M148 228 L224 242" stroke="#141519" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+  <path d="M148 270 L204 280" stroke="#141519" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+  <!-- Right Page (Pastel Pink) -->
+  <path d="M396 156 C396 140 382 128 366 131 L268 149 C261 150 256 157 256 164 L256 346 C256 353 263 358 270 356 L374 336 C387 333 396 322 396 309 Z" fill="#F9A8C4"/>
+  <!-- Cream Bookmark Ribbon -->
+  <path d="M326 138 L358 132 L358 210 L342 197 L326 210 Z" fill="#FFFDE0"/>
+  <!-- Center Spine Divider -->
+  <line x1="256" y1="150" x2="256" y2="354" stroke="#141519" stroke-width="12" stroke-linecap="round"/>
+  <!-- Lime Check Badge -->
+  <circle cx="336" cy="332" r="76" fill="#141519"/>
+  <circle cx="336" cy="332" r="62" fill="#BEF264"/>
+  <path d="M307 333 L327 353 L367 311" fill="none" stroke="#141519" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
