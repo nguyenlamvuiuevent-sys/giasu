@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-  <title>Gia Sư Hub — Bảng Điều Khiển Lớp Học</title>
-  <meta name="description" content="Bảng điều khiển quản lý gia sư tương tác hai chiều với Google Sheets cho Rio, Bối và Suri." />
+  <title>Gia Sư</title>
+  <meta name="description" content="RIO • BỐI • SURI" />
   <meta name="theme-color" content="#FFFDE0" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFDE0" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#FFFDE0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Gia Sư Hub" />
+  <meta name="apple-mobile-web-app-title" content="Gia Sư" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Comfortaa:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -59,8 +59,8 @@
       --pastel-peach: #FFE5D0;
       --pastel-peach-ink: #5E3A24;
 
-      --font-heading: 'Comfortaa', cursive, sans-serif;
-      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-heading: 'Lora', Georgia, serif;
+      --font-body: 'Comfortaa', cursive, sans-serif;
 
       --radius-card: 24px;
       --radius-md: 16px;
@@ -95,14 +95,16 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .card-title, .kpi-value, .badge, .hero-tag {
+    h1, h2, h3, .card-title, .kpi-value {
       font-family: var(--font-heading);
     }
 
     .tabular,
     .kpi-value,
     .cal-day,
+    .badge,
     .badge-num,
+    .nav-pill-count,
     .pct-label,
     time,
     td.num {
@@ -337,7 +339,7 @@
     }
 
     .btn-lime {
-      font-family: var(--font-heading);
+      font-family: var(--font-body);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -401,7 +403,7 @@
     }
 
     .btn-dark {
-      font-family: var(--font-heading);
+      font-family: var(--font-body);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1649,8 +1651,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
   <div class="app-shell">
-    <!-- 1. LEFT DARK SIDEBAR -->
-    <aside class="sidebar" id="sidebar" aria-label="Điều hướng Sheet">
+    <aside class="sidebar" id="sidebar">
       <div class="brand-row">
         <div class="brand-logo" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 512 512" fill="none">
@@ -1663,89 +1664,73 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Gia Sư Hub</h1>
-          <span>Two-Way Sheet Sync</span>
+          <h1>RIO • BỐI • SURI</h1>
         </div>
       </div>
 
-      <div class="nav-group-label">Các trang tính</div>
       <nav class="nav-list" id="navList"></nav>
 
       <div class="sidebar-card">
         <div class="sync-indicator">
           <span class="sync-dot" id="syncDot"></span>
-          <span id="syncStatusText">Dữ liệu cục bộ</span>
+          <span id="syncStatusText">Offline</span>
         </div>
-        <p id="syncSubText">Dán URL SyncAPI.gs để đồng bộ hai chiều trực tiếp.</p>
-        <button type="button" class="btn-lime" id="btnQuickAdd">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Thêm nhật ký</span>
+        <button type="button" class="btn-lime" id="btnQuickAdd" aria-label="Add">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" class="btn-dark-ghost" id="btnSyncNow" title="Đồng bộ ngay">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-            <span>Sync</span>
+          <button type="button" class="btn-dark-ghost" id="btnSyncNow" aria-label="Sync">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
           </button>
-          <button type="button" class="btn-dark-ghost" id="btnOpenSettings" title="Cài đặt Sync API">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>API</span>
+          <button type="button" class="btn-dark-ghost" id="btnOpenSettings" aria-label="API">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
       </div>
     </aside>
 
-    <!-- 2. CENTER MAIN WORKSPACE -->
     <main class="workspace">
       <header class="topbar">
         <div class="topbar-title-wrap">
-          <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Mở danh sách trang tính">
+          <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
           </button>
           <div class="page-heading">
-            <h2 id="pageTitle">Trang chủ Gia Sư</h2>
-            <p id="pageSubtitle">Khó tánh • Học vui • Ôn tập chắc kiến thức</p>
+            <h2 id="pageTitle">TRANG CHỦ</h2>
           </div>
         </div>
 
         <div class="topbar-actions">
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="globalSearch" placeholder="Tìm bài học, từ vựng, lưu ý..." enterkeyhint="search" autocomplete="off" />
+            <input type="search" id="globalSearch" placeholder="" aria-label="Search" enterkeyhint="search" autocomplete="off" />
           </div>
-          <button type="button" class="icon-circle-btn" id="btnTopSettings" aria-label="Cài đặt đồng bộ Google Sheet" title="Cài đặt SyncAPI.gs">
+          <button type="button" class="icon-circle-btn" id="btnTopSettings" aria-label="API">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           </button>
-          <a class="avatar-chip" href="https://docs.google.com/spreadsheets/d/1SBc-AyH_3TCXxaV7FkGOJPIhK20d8UahP08w_sBc5p4/edit?gid=1564811530#gid=1564811530" target="_blank" rel="noopener" title="Mở Google Sheet gốc">
+          <a class="avatar-chip" href="https://docs.google.com/spreadsheets/d/1SBc-AyH_3TCXxaV7FkGOJPIhK20d8UahP08w_sBc5p4/edit?gid=1564811530#gid=1564811530" target="_blank" rel="noopener" aria-label="Sheet" style="padding:4px 10px 4px 5px;">
             <div class="avatar-badge">GS</div>
-            <div class="avatar-meta">
-              Gia Sư
-              <small>Mở Sheet ↗</small>
-            </div>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
         </div>
       </header>
 
-      <!-- Dynamic KPI Row -->
-      <section class="kpi-grid" id="kpiSection" aria-label="Chỉ số tổng quan"></section>
-
-      <!-- Dynamic Middle 2-Col Section -->
+      <section class="kpi-grid" id="kpiSection"></section>
       <section class="mid-grid" id="midSection"></section>
-
-      <!-- Dynamic Main Interactive Table / Checklist Section -->
       <section id="bottomSection"></section>
     </main>
 
-    <!-- 3. RIGHT WIDGETS COLUMN -->
-    <aside class="widgets-col" aria-label="Lịch và danh sách cần ôn">
+    <aside class="widgets-col">
       <div class="hero-dark-card">
-        <span class="hero-tag" id="heroQueueBadge">Two-Way Sync</span>
-        <h3>Nghề Gia Sư Tôi Yêu</h3>
-        <p>Hết mình với từng buổi dạy của Rio, Bối và Suri — theo dõi sát bài học, từ vựng và các mục cần ôn lại.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-          <button type="button" class="btn-lime" id="btnHeroAction" style="flex:1;">
-            <span>+ Ghi buổi học</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h3 style="font-size:1rem;">RIO • BỐI • SURI</h3>
+          <span class="hero-tag" id="heroQueueBadge">Sync</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-lime" id="btnHeroAction" style="flex:1;" aria-label="Add">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
-          <button type="button" class="btn-dark-ghost" id="btnHeroSync" aria-label="Cấu hình API">
+          <button type="button" class="btn-dark-ghost" id="btnHeroSync" aria-label="API">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </button>
         </div>
@@ -1753,12 +1738,12 @@
 
       <div class="card">
         <div class="cal-header">
-          <strong id="calMonthLabel" class="tabular">Tháng 12, 2026</strong>
+          <strong id="calMonthLabel" class="tabular">12/2026</strong>
           <div class="cal-nav">
-            <button type="button" id="calPrev" aria-label="Tháng trước">
+            <button type="button" id="calPrev" aria-label="Prev">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
             </button>
-            <button type="button" id="calNext" aria-label="Tháng sau">
+            <button type="button" id="calNext" aria-label="Next">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
@@ -1767,15 +1752,12 @@
           <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
         </div>
         <div class="cal-grid" id="calGrid"></div>
-        <div id="calSelectedInfo" style="margin-top:12px;font-size:0.78rem;color:var(--ink-secondary);font-weight:600;"></div>
+        <div id="calSelectedInfo" style="margin-top:10px;font-size:0.76rem;color:var(--ink-secondary);font-weight:700;"></div>
       </div>
 
       <div class="card">
         <div class="card-header" style="margin-bottom:12px;">
-          <div>
-            <h3 class="card-title">Danh sách Cần ôn</h3>
-            <p class="card-subtitle">Tổng hợp tự động từ Checklist & Nhật ký</p>
-          </div>
+          <h3 class="card-title">Cần ôn</h3>
           <span class="badge badge-review badge-num" id="widgetReviewCount">0</span>
         </div>
         <div class="task-mini-list" id="widgetReviewList"></div>
@@ -1783,36 +1765,32 @@
     </aside>
   </div>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Điều hướng nhanh trên di động">
+  <nav class="mobile-bottom-nav" id="mobileBottomNav">
     <button type="button" class="mob-nav-item active" data-tab="TRANG CHỦ">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>Trang chủ</span>
+      <span>TRANG CHỦ</span>
     </button>
     <button type="button" class="mob-nav-item" data-tab="RIO">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-      <span>Rio</span>
+      <span>RIO</span>
     </button>
     <button type="button" class="mob-nav-item" data-tab="BỐI">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-      <span>Bối</span>
+      <span>BỐI</span>
     </button>
     <button type="button" class="mob-nav-item" data-tab="SURI">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-      <span>Suri</span>
+      <span>SURI</span>
     </button>
-    <button type="button" class="mob-nav-item" id="btnMobMore">
+    <button type="button" class="mob-nav-item" id="btnMobMore" aria-label="Tabs">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Tất cả</span>
     </button>
   </nav>
 
-  <!-- REUSABLE MODAL -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel" id="modalContent"></div>
   </div>
 
-  <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script id="seedDataScript" type="application/json">{"spreadsheetId":"1SBc-AyH_3TCXxaV7FkGOJPIhK20d8UahP08w_sBc5p4","title":"Quản Lý Gia Sư — Rio, Bối & Suri","updatedAt":"2026-12-25T02:40:00+07:00","tabs":[{"id":1564811530,"title":"TRANG CHỦ","hidden":false,"rows":[["","NGHỀ GIA SƯ TÔI YÊU"],[],["","","","","","","","","","","","QUẢN LÝ","","","","BẢNG ĐIỂM","","","","","","","","","","","","","","TỔNG KẾT"],["","","","","","","","","","","","👦🏻","[RIO](#gid=212055002)","","","","HỌC KÌ 1","","","","","","HỌC KÌ 2","","","","","","","RIO","","","","BỐI","","","","SURI"],["","CHÂM NHÔN","","","","","","","","","","👦🏻","[BỐI](#gid=2127678592)","","","","TOÁN","","TIẾNG ANH","","NGỮ VĂN","","TOÁN","","TIẾNG ANH","","NGỮ VĂN","","","TOÁN","","0%","","TOÁN","","0%","","TOÁN","","0%"],["","ĐẠO ĐỨC","HẾT MÌNH VỚI CÔNG VIỆC VÌ TIỀN CỦA PHỤ HUYNH LÀM RA TỐN RẤT NHIỀU MỒ HÔI, CHO CON CÓ THỂ ĐI HỌC","","","","","","","","","👧🏻","[SURI](#gid=2045761085)","[Tiktok](https://www.tiktok.com/@khoang.tai34)","","","GIỮA KÌ","CUỐI KÌ","GIỮA KÌ","CUỐI KÌ","GIỮA KÌ","CUỐI KÌ","GIỮA KÌ","CUỐI KÌ","GIỮA KÌ","CUỐI KÌ","GIỮA KÌ","CUỐI KÌ","","TIẾNG ANH","","0%","","TIẾNG ANH","","0%","","TIẾNG ANH","","0%"],["","","","","","","","","","","","📅","[ĐIỂM DANH](#gid=1754296004)","","","SURI"],["","DẠY HỌC","KHÓ TÁNH - HỌC VUI - ÔN TẬP","","","","","","","","","✏️","[TỪ VỰNG](#gid=284776010)","","","BỐI","","","","","","","","","","","","","","TOÁN • CẦN ÔN","","","","TOÁN • CẦN ÔN","","","","TOÁN • CẦN ÔN"],["","","","","","","","","","","","📚","[KHO TÀI LIỆU](#gid=916458617)","","","RIO","","","","","","","","","","","","","","Bài & Tên bài","Ngày ôn","Ghi chú","","Bài & Tên bài","Ngày ôn","Ghi chú","","Bài & Tên bài","Ngày ôn","Ghi chú"],["","","","","","","","","","","","📚","[DRIVE](https://drive.google.com/drive/u/0/folders/1B-EfUZCzOwmtnn5plc8SnrAgMc9wC1Ua)","","","ĐÁNH GIÁ","","","","","","","","","","","","","","✓ Không có bài cần ôn","","","","✓ Không có bài cần ôn","","","","✓ Không có bài cần ôn"],["","KẾ HOẠCH","","","","","","","","","","","","","","NHẬN XÉT"],["","TOÁN"],["","","","","","","","","","","","TÀI LIỆU - GHI CHÚ","","","","SÁCH","","","Promt tạo đề ôn tập"],["","TIẾNG ANH","","","","","","","","","","📘","[TIẾNG ANH](https://docs.google.com/document/d/1MfISxS3lmiISJ_SBDUkUzGXYfe190Ujt2JosycdNRdA/edit?tab=t.0)","","","📘","[Grammar in use](https://drive.google.com/drive/u/0/folders/1b4nc3yltBAe1nzH4G2GgrDTB_TGNWf8O)","","📘","Đề Toán"],["","","","","","","","","","","","📗","[TOÁN](https://docs.google.com/document/d/1IRZ_3pzmgY4cWmDRrhe8YlKdR0wntPCxsqGvmTU9Lhc/edit?tab=t.0)","","","📗","","","📗","Đề Tiếng Anh","","Bạn hãy đóng vai là một Giáo viên Tiếng Anh Tiểu học chuyên nghiệp.\nDưới đây là DANH SÁCH TỪ VỰNG & CÂU MẪU mà tôi muốn cho bé Cấp 1 ôn tập.\n\n---\nDANH SÁCH TỪ VỰNG & CÂU MẪU:\n[Dán danh sách từ vựng/câu vào đây]\n\nĐỐI TƯỢNG HỌC VIÊN: Học sinh Cấp 1 (Gia sư tại nhà)\n---\n\nYÊU CẦU XỬ LÝ ĐỀ THÔNG MINH & TIẾT KIỆM GIẤY (CRITICAL):\n\n1. TỰ ĐỘNG PHÂN CHIA ĐỀ THEO SỐ LƯỢNG TỪ VỰNG:\n   - Nếu danh sách ngắn (dưới 15 từ/câu): Tạo trọn vẹn 1 ĐỀ KIỂM TRA (30 phút).\n   - Nếu danh sách dài (trên 15 từ/câu): TỰ ĐỘNG CHIA THÀNH ĐỀ 1, ĐỀ 2... (Mỗi đề 30 phút, dài đúng 1 trang A4) sao cho ÔN ĐƯỢC 100% TẤT CẢ TỪ VỰNG/CÂU TRONG DANH SÁCH, KHÔNG BỎ SÓT TỪ NÀO.\n\n2. CẤU TRÚC MỖI ĐỀ (Gồm 5 Part - Tổng 10.0 điểm / Đề):\n   - Đầu trang: Tiêu đề \"ĐỀ KIỂM TRA TIẾNG ANH\" | Score: ......... / 10 | Time: 30 minutes.\n   - Luôn có HƯỚNG DẪN BẰNG TIẾNG VIỆT dễ hiểu ngay dưới tiêu đề mỗi Part.\n   * Part 1: Missing Letters (2.0 pts) - Cho từ khuyết 1 chữ cái (xếp 4 câu trên 1-2 dòng).\n   * Part 2: Multiple Choice (2.0 pts) - Chọn từ đúng với gợi ý (BẮT BUỘC dàn các đáp án A, B, C trên CÙNG 1 DÒNG NGANG với câu hỏi để tiết kiệm dòng in).\n   * Part 3: Odd One Out (2.0 pts) - Tìm từ khác loại trong nhóm 3-4 từ.\n   * Part 4: Reorder the Words (2.0 pts) - Sắp xếp các từ xáo trộn thành câu hoàn chỉnh.\n   * Part 5: Sentence Completion (2.0 pts) - Chọn từ trong khung điền vào câu đơn giản.\n\n3. QUY CÁCH TRÌNH BÀY IN ẤN A4 (BẮT BUỘC):\n   - Dàn trang nén dòng thoáng đẹp, cỡ chữ vừa vặn, khoảng cách gạch chân `........................` đủ cho bé Cấp 1 viết tay.\n   - Mỗi Đề NẰM GỌN TRONG ĐÚNG 1 TRANG A4 (Tuyệt đối không để rớt dòng sang trang 2).\n   - KHÔNG KÈM ĐÁP ÁN (ANSWER KEY)."],["","TIẾNG VIỆT","","","","","","","","","","🌟","","","","🌟","","","🌟"],["","","","","","","","","","","","📅","","","","📅","","","📅"],["","","02:34","","","","","","","","","✏️","","","","✏️","","","✏️"],["","","","","","","","","","","","📚","","","","📚","","","📚"],["","","Thứ Sáu, 25/12/2026","","","","","","","","","📚","","","","📚","","","📚","","","","","","","","","","","TIẾNG ANH • CẦN ÔN","","","","TIẾNG ANH • CẦN ÔN","","","","TIẾNG ANH • CẦN ÔN"],["","Tháng 12","2026","","","","","","","","","","","","","","","","","","","","","","","","","","","Unit & Tên bài","Ngày ôn","Ghi chú","","Unit & Tên bài","Ngày ôn","Ghi chú","","Unit & Tên bài","Ngày ôn","Ghi chú"],["","","T2","T3","T4","T5","T6","T7","CN","","","","","","","","","","","","","","","","","","","","","✓ Không có bài cần ôn","","","","✓ Không có bài cần ôn","","","","✓ Không có bài cần ôn"],["","","30","01","02","03","04","05","06","","","TỔNG KẾT"],["","","07","08","09","10","11","12","13","","","RIO","","","","BỐI","","","","SURI"],["","","14","15","16","17","18","19","20","","","TOÁN","","0%","","TOÁN","","0%","","TOÁN","","0%"],["","","21","22","23","24","25","26","27","","","TIẾNG ANH","","0%","","TIẾNG ANH","","0%","","TIẾNG ANH","","0%"],["","","28","29","30","31","01","02","03"],["","","04","05","06","07","08","09","10","","","TOÁN • CẦN ÔN","","","","TOÁN • CẦN ÔN","","","","TOÁN • CẦN ÔN"],["","","","","","","","","","","","Bài & Tên bài","Ngày ôn","Ghi chú","","Bài & Tên bài","Ngày ôn","Ghi chú","","Bài & Tên bài","Ngày ôn","Ghi chú"],["","","","","","","","","","","","✓ Không có bài cần ôn","","","","✓ Không có bài cần ôn","","","","✓ Không có bài cần ôn"],[],[],[],[],[],[],[],[],[],["","","","","","","","","","","","TIẾNG ANH • CẦN ÔN","","","","TIẾNG ANH • CẦN ÔN","","","","TIẾNG ANH • CẦN ÔN"],["","","","","","","","","","","","Unit & Tên bài","Ngày ôn","Ghi chú","","Unit & Tên bài","Ngày ôn","Ghi chú","","Unit & Tên bài","Ngày ôn","Ghi chú"],["","","","","","","","","","","","✓ Không có bài cần ôn","","","","✓ Không có bài cần ôn","","","","✓ Không có bài cần ôn"]]},{"id":212055002,"title":"RIO","hidden":false,"rows":[["[↩ VỀ TRANG CHỦ](#gid=1564811530)","","","NHẬT KÝ HỌC TẬP CỦA RIO - LỚP 2[TIẾNG ANH CHUNG](https://docs.google.com/document/d/1MfISxS3lmiISJ_SBDUkUzGXYfe190Ujt2JosycdNRdA/edit?tab=t.0)","","","","","","","","","","","","","CHECKLIST SÁCH - RIO"],["","","","📚 MÔN TOÁN","","","","📝 MÔN TIẾNG VIỆT","","","","🌍 MÔN TIẾNG ANH","","","","","MÔN TOÁN","","","","","","","","MÔN TIẾNG ANH"],["Thứ","Ngày","Buổi","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN/Buổi sau sẽ","","Tổng: 0","Đã biết: 0","Cần ôn: 0","","","","0%","","Tổng: 0","Đã biết: 0","Cần ôn: 0","","","","0%"],["Thứ 4","22/07/26","1","Bài 1: Ôn Tập\nBài 2: Tia số, số liền trước, số liền sau","- Rio học tốt các môn tính toán cho đến hiện tại, cần dạy chậm lại, chỉnh tay cầm bút sai, giải lao giữa giờ học cho ô tập trung lại.","Tốt","Không","Bài 1","Đã đọc. Cần cho đọc nhiều hơn vì Ô đọc còn chậm và đánh vần sai.","","Không","- Số từ 1 - 10\n- Màu sắc ","Ôn thêm nhiều từ vựng nữa","Tốt","Không","","Bài","Tên bài học","Đã biết?","Cần ôn?","Ngày học","Ngày ôn","Ghi chú","","Unit","Tên bài học","Đã biết?","Cần ôn?","Ngày học","Ngày ôn","Ghi chú"],["Thứ 2","27/07/26","2","Bài 3: Tổng, Hiệu","- Dạy kỹ bài Tổng rồi, cần dạy lại bài Hiệu.","Cần giảng lại","Không","","","","","- Số từ 1 - 10\n- Màu sắc \n- Ôn các từ vựng lớp 2","Ôn thêm nhiều từ vựng nữa","Tốt","Không","","","",false,false,"","","","","","",false,false],["Thứ 2","03/08/26","3","Ôn tập Bài 2: Tia số, số liền trước, số liền sau","","Tốt","Không","","","","","- Ôn các từ vựng lớp 2\n- Unit 1: At my birthday party!\nWord: Pasta, Popcorn, Pizza","Biết nhận diện, đọc từ, chưa thuộc cách viết từ!","Tốt","Không","","","",false,false,"","","","","","",false,false],["Thứ 2","10/08/26","4","Hơn kém nhau bao nhiêu.","Cần ôn lại các bài trước đó","Tốt","Không","","","","","\"- Ôn các từ vựng lớp 2\n- Unit 1: At my birthday party!\nWord: Pasta, Popcorn, Pizza\"","- Ôn mẫu câu: The pasta is yummy. Chú ý kỹ phần phát âm của các từ","Tốt","Không","","","",false,false,"","","","","","",false,false],["Thứ 4","12/08/26","5","Ôn tập Tổng, Hiệu.","","Tốt","Không","Bài 1 Bé vào lớp 2","Đã đọc, trả lời hết câu hỏi","Tốt","","\"- Ôn các từ vựng lớp 2\n- Unit 1: At my birthday party!\nWord: Pasta, Popcorn, Pizza\"\n- Unit 2: Kite, Kitten, Bike.","- Cần ôn lại unit 2","Khá","Không","","","",false,false,"","","","","","",false,false],["CN","06/09/26","6","Ôn tập Tổng, Hiệu.","","Cần giảng lại","Không","","","","","\"- Ôn các từ vựng lớp 2\n- Unit 1: At my birthday party!\nWord: Pasta, Popcorn, Pizza\"\n- Unit 2: Kite, Kitten, Bike.","- Cho viết từ vựng ra rồi các từ như: Pasta, Popcorn, Pizza. \nVà chép lại ít lần các từ đã học","Khá","Không","","","",false,false,"","","","","","",false,false],["Thứ 7","12/09/26","7","Ôn tập số liền trước, số liền sau, tổng, hiệu. Bảng cửu chương 2","Tập trung bám vào bài học trong sách, học bảng cửu chương sau","Tốt","Không","","","","","\"- Ôn các từ vựng lớp 2\n- Unit 1: At my birthday party!\nWord: Pasta, Popcorn, Pizza\"\n- Unit 2: Kite, Kitten, Bike.","Cho ô viết lại 6 từ vựng này","","Không","","","",false,false,"","","","","","",false,false],["CN","13/09/26","8","Ôn tập số liền trước, số liền sau, tổng, hiệu. ","","","Không","","","","","\"- Ôn các từ vựng lớp 2\n- Unit 1: At my birthday party!\nWord: Pasta, Popcorn, Pizza, Chips\"","Đã thuộc ","","Không","","","",false,false,"","","","","","",false,false],["Thứ 7","19/09/26","1","Ôn tập tính toán đơn giản, số liền trước, số liền sau, tổng, hiệu. ","","Tốt","Không","","","","","\"- Ôn các từ vựng lớp 2\n- Unit 2: Kite, Kitten, Bike.\nHe is flying a kite\nHe is riding a bike\nShe is playing with a cat!\nIs he/she playing with a cat?\nIs he/she flying a kite?\nIs he/she riding a bike?\nYes, He/she is.\nNo, He/she isn't.\n","","Cần giảng lại","Không","","","",false,false,"","","","","","",false,false],["Thứ 7","26/09/26","2","- Học bài mới, công các số từ phạm vi mười trở lên, tách số cộng cho thuận tiện như 7 + 9 = 6 + 10 = 16, ôn bài giải","Tốt, cần ôm thêm các dạng bài giải nữa","Tốt","","","","","","- Ôn tập unit 1,2","Cần dạy unit mới","Khá"," ","","","",false,false,"","","","","","",false,false],["CN","27/09/26","3","- Học bài mới, công các số từ phạm vi mười trở lên, tách số cộng cho thuận tiện như 7 + 9 = 6 + 10 = 16, ôn bài giải, phép trừ trong phạm vi 20 \nvd: 15 - 8 = ? \n10 - 8 = 2\n2 + 5 = 7\nBài giải có từ thêm, bớt","Cần ôn lại","Tốt","","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","03/10/26","4","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","04/10/26","5","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","10/10/26","6","","","","","","","","","","","","[0984090525 DEMO BTBT TIẾNG ANH 1,2 GLOBAL SUCCESS](https://drive.google.com/drive/u/0/folders/1AduEpNjpLrG5gEj1TymmxSoO_4qYUWYP?fbclid=IwY2xjawU_2vFleHRuA2FlbQIxMABwZG9mAWJyaWQRMUpzNFN0ZE95Q2ViTjdUbnpzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEex-Emo4Sxp1CsnXlROiuXbv4n9tuB3RjLvg2U3aMFCym-ebH4CmhYEJFr-1I_aem_qBywDogq2LF5USXsgm93Ag)","","","",false,false,"","","","","","",false,false],["Thứ 7","17/10/26","7","","","","","","","","","- Ôn tập Unit 1,2 worksheet.","Tốt, cần dạy unit mới","","[DEMO 2026.2 GLOBAL SUCCESS](https://drive.google.com/drive/folders/1CsjlmA_4Aq2B8eVJbPKbvIo_1wKlBLAt?fbclid=IwY2xjawU_15ZleHRuA2FlbQIxMABwZG9mAWJyaWQRMUVKY0p5M2Z1Um82bGV3czZzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEelxEv_dWr3XaUEtKsU82tx8AM2jxlFPCHO9sCPAZNq_DwoiuozVKlwc_jZ4U_aem_Nxb2X2OemwALFCKomtsMEg)","","","",false,false,"","","","","","",false,false],["CN","18/10/26","8","Học bài mới: Ki-Lô-Gram","Rio dễ hiểu, tốt, không cần ôn lại","Tốt","","","","","","Ôn tập Unit 2.","Tốt, dạy thêm bài mới","","","","","",false,false,"","","","","","",false,false],["Thứ 7","24/10/26","1","Giải đề thi giữa kì","","","[https://vndoc.com/bo-de-thi-giua-ki-1-lop-2-nam-hoc-2021-2022-247331?srsltid=AYCX9vIz2Hlxw29CtJy0tp8sem0XgttfWrD3SIlIYBSDXPpZ6imjby8M](https://vndoc.com/bo-de-thi-giua-ki-1-lop-2-nam-hoc-2021-2022-247331?srsltid=AYCX9vIz2Hlxw29CtJy0tp8sem0XgttfWrD3SIlIYBSDXPpZ6imjby8M)","","","","","Unit 3: Sail, Sea, sand, sun, fish, coconut, coconut worm.\n- What can you see?\n- I can see a.....","","","","","","",false,false,"","","","","","",false,false],["CN","25/10/26","2","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","31/10/26","3","Ôn bài cũ: Ki-Lô-Gram \nHọc bài mới: LÍT","","Tốt","","","","","","Làm sách bài tập tiếng anh, cần dạy thêm bài mới","","","","","","",false,false,"","","","","","",false,false],["CN","01/11/26","4","Bài mới: Phép cộng, phép trừ (có nhớ), Số có hai chữ số với số có 1 chữ số, Số có hai chữ số với số có hai chữ số. 4 dạng bài toán lớp 2 ","","","","","","","","Unit 4: Road, river, rainbow, sky\nLet's look at the....","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","14/11/26","5","","","Tốt","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","15/11/26","6","Phép cộng có nhớ, phép trừ có nhớ","Cần ôn lại vì ô còn hay tính sai nhiều","","","","","","","Unit 5: Question, square, quiz\nHe's colouring a square\nWhat is he/she doing\nShe is answring a question\nHe is doing a quiz - nhận biết\n- Ôn tập từ vựng unit 1: tốt","Cho ô trả bài tiếp unit 2 + unit 1 + unit 5","Khá","","","","",false,false,"","","","","","",false,false],["Thứ 7","21/11/26","7","","","Tốt","Unit 3","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","22/11/26","8","","Đã học thuộc luôn Unit 4 rồi, buổi tới sau khi học xong unit 5 cho làm bài quiz lớn","Tốt","Unit 4","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","05/12/26","1","","","","","","","","","Ôn tập Unit 1234, Học thuộc Unit 5","","Tốt","Trả bài Unit 5, Ôn tập Unit 6,7 Dạy bài mới Unit 8","","","",false,false,"","","","","","",false,false],["CN","06/12/26","2","","","","Ôn toán cho Rio 1h","","","","","","","","Dạy unit mới 30p","","","",false,false,"","","","","","",false,false],["Thứ 7","12/12/26","3","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","13/12/26","4","","","","","","","","","","","","Ôn lại hết unit cũ đã học, Dạy Unit mới 1 tiếng","","","",false,false,"","","","","","",false,false],["Thứ 7","19/12/26","5","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","20/12/26","6","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false]]},{"id":2127678592,"title":"BỐI","hidden":false,"rows":[["[↩ VỀ TRANG CHỦ](#gid=1564811530)","","","NHẬT KÝ HỌC TẬP CỦA BỐI - LỚP 4 ","","","","","","","","","","","","","CHECKLIST SÁCH - BỐI"],["","","","📚 MÔN TOÁN","","","","📝 MÔN TIẾNG VIỆT","","","","🌍 MÔN TIẾNG ANH [Tiếng Anh](https://drive.google.com/drive/u/0/folders/1n3JGYVK19glTWH35i7JjyUI004tbQe6V)","","","","","MÔN TOÁN","","","","","","","","MÔN TIẾNG ANH"],["Thứ","Ngày","Buổi","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN/Buổi sau sẽ","","Tổng: 0","Đã biết: 0","Cần ôn: 0","","","","0%","","Tổng: 0","Đã biết: 0","Cần ôn: 0","","","","0%"],["Thứ 4","22/07/26","1","Bài 1: Ôn tập","Cho bối đọc lại bảng nhân kỹ hơn làm các bài nhân chia còn chậm và sai.","Khá","Không","","","","","","","","","","Bài","Tên bài học","Đã biết?","Cần ôn?","Ngày học","Ngày ôn","Ghi chú","","Unit","Tên bài học","Đã biết?","Cần ôn?","Ngày học","Ngày ôn","Ghi chú"],["Thứ 2","27/07/26","2","Bài 2: Biểu thức chứa chữ","- Bối hiểu bài","Tốt","Không","","","","","- Các từ vựng chủ đề animals, food, hành động","- Bối có vốn từ vựng nhiều tốt, cần cho bối nhớ mặt chữ","Tốt","Không","","","",false,false,"","","","","","",false,false],["Thứ 2","03/08/26","3","- Ôn tập\n- Góc nhọn, góc tù, góc bẹt, góc vuông.\n- Biểu thức chứa chữ ( ôn tập)","Không cần giảng lại nhưng nhắc sơ thôi","Tốt","Không","","","","","- Các từ vựng lớp 4\n- 8 Tên nước: Viet Nam, Malaysia, Britain, America, Singapore, Thailand, Japan, Australia. \n- Where are you from?\n=> I'm from\nWhere's she/he from?\n=> He/She's from...\n- Giới thiệu bản thân: Hello everyone, my name's Bối, I'm nine years old, I'm in class 4/1, I'm from Việt Nam","Đọc tốt, nhớ, cần ôn viết các chữ cái ra, ôn lại câu chào hỏi dài!","Tốt","Không","","","",false,false,"","","","","","",false,false],["Thứ 2","10/08/26","4","Ôn lại các kiến thức cũ trong sách, ôn bài đo góc.","Dạy tiếp bài mới","Tốt","Không","","","","","- Các từ vựng lớp 4\n- 8 Tên nước: Viet Nam, Malaysia, Britain, America, Singapore, Thailand, Japan, Australia. \n- Where are you from?\n=> I'm from\nWhere's she/he from?\n=> He/She's from...\n- Giới thiệu bản thân: Hello everyone, my name's Bối, I'm nine years old, I'm in class 4/1, I'm from Việt Nam\n- Học về giờ \" What time is it?\" - It's ten o'clock. \n- What time do you wake up? - I wake up at 7 o'clock\n- Từ vựng mới: Get up, have breakfast, go to school, go to bed.","Đọc tốt, nhớ, cần ôn viết các chữ cái ra, ôn lại câu chào hỏi dài!","Tốt","Không","","","",false,false,"","","","","","",false,false],["Thứ 4","12/08/26","5","Ôn lại các kiến thức cũ trong sách, học bài mới lớp, hàng, tính các phép tính lớp triệu","","Tốt","Không","","","","","- Các từ vựng lớp 4\n- 8 Tên nước: Viet Nam, Malaysia, Britain, America, Singapore, Thailand, Japan, Australia. \n- Where are you from?\n=> I'm from\nWhere's she/he from?\n=> He/She's from...\n- Giới thiệu bản thân: Hello everyone, my name's Bối, I'm nine years old, I'm in class 4/1, I'm from Việt Nam\n- Học về giờ \" What time is it?\" - It's ten o'clock. \n- What time do you wake up? - I wake up at 7 o'clock\n- Từ vựng mới: Get up, have breakfast, go to school, go to bed, have dinner, have evening, It's not your business.","Bối học tốt tiếng anh, rèn thêm cho bối giỏi, nhắc lại động từ tobe và nguyên âm ue oai.","Tốt","Không","","","",false,false,"","","","","","",false,false],["Thứ 2","17/08/26","6","","","","Không","","","","","\"- Các từ vựng lớp 4\n- 8 Tên nước: Viet Nam, Malaysia, Britain, America, Singapore, Thailand, Japan, Australia. \n- Where are you from?\n=> I'm from\nWhere's she/he from?\n=> He/She's from...\n- Giới thiệu bản thân: Hello everyone, my name's Bối, I'm nine years old, I'm in class 4/1, I'm from Việt Nam\n- Học về giờ \"\" What time is it?\"\" - It's ten o'clock. \n- What time do you wake up? - I wake up at 7 o'clock\n- Từ vựng mới: Get up, have breakfast, go to school, go to bed, have dinner, have evening, It's not your business.\"\n- 7 Thứ trong tuần.","","","","","","",false,false,"","","","","","",false,false],["CN","06/09/26","1","Ôn tập làm tròn số đến hàng trăm nghìn, công thức chu vi, diện tích hcn, hv","","Cần giảng lại","Không","","","","Ôn tập tất cả từ vựng","[12 months of the year\n](https://www.youtube.com/watch?v=-d3jkbP1xc8&list=RD-d3jkbP1xc8&start_radio=1)\"\"\"- Các từ vựng lớp 4\n- 8 Tên nước: Viet Nam, Malaysia, Britain, America, Singapore, Thailand, Japan, Australia. \n- Where are you from?\n=> I'm from\nWhere's she/he from?\n=> He/She's from...\n- Giới thiệu bản thân: Hello everyone, my name's Bối, I'm nine years old, I'm in class 4/1, I'm from Việt Nam\n- Học về giờ \"\"\"\" What time is it?\"\"\"\" - It's ten o'clock. \n- What time do you wake up? - I wake up at 7 o'clock\n- Từ vựng mới: Get up, have breakfast, go to school, go to bed, have dinner\n- 7 Thứ trong tuần.","Cần ôn lại phần 12 months of a year\nCho bối chép từ","Cần giảng lại","","","","",false,false,"","","","","","",false,false],["Thứ 7","12/09/26","2","","","","","","","","","Học bài mới về thứ, cho bối viết thứ 7 ngày trong tuần, học 7 tháng trong năm nữ","Cần ôn lại, học 7 tháng trong năm nữa, cần cho viết","Cần giảng lại","","","","",false,false,"","","","","","",false,false],["CN","13/09/26","3","Toán Ôn tập.","","","","","","","","Học thuộc 7 ngày trong tuần, học 12 tháng trong năm","Nên cho bối viết để thuộc luôn mặt chữ, không bao giờ học từ vựng riêng lẻ","Tốt","","","","",false,false,"","","","","","",false,false],["Thứ 7","19/09/26","4","Toán Ôn tập, vẽ góc, các số hàng triệu.","","","","","","","","Học thuộc 7 ngày trong tuần, học 12 tháng trong năm","Đã thuộc 7 ngày trong tuần cần học thuộc từ vựng 12 tháng","Tốt","","","","",false,false,"","","","","","",false,false],["Thứ 7","26/09/26","5","Học bài mới: Yến, Tạ, Tấn ( dể)\nHọc bài mới: Đề-xi-mét vuông, căng-ti-mét vuông,...","Cần ôn lại bài: Học bài mới: Đề-xi-mét vuông, căng-ti-mét vuông,...","Tốt","","","","","","Ôn tập 7 ngày trong tuần, tháng trong năm","Cần dạy thêm unit mới","Tốt","","","","",false,false,"","","","","","",false,false],["CN","27/09/26","6","","","","","","","","","Ôn tập 7 ngày trong tuần, tháng trong năm\nDạy thì Hiện tại đơn - Chia động từ tobe \nDạy 7 chủ ngữ \nPhân biệt danh từ và động từ\nUnit 4 lession 1: When's your birthday","Tốt","Tốt","","","","",false,false,"","","","","","",false,false],["Thứ 7","03/10/26","7","Luyện tập - đổi đơn vị","","","","","","","","Làm bài ôn tập tổng hợp từ unit 1 - unit: what time is it?","Tốt","Tốt","","","","",false,false,"","","","","","",false,false],["CN","04/10/26","8","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","10/10/26","1","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","17/10/26","2","","","","","","","","","Ôn tập Unit 1 vs 2, worksheet","Tốt, cần dạy unit mới","","","","","",false,false,"","","","","","",false,false],["Thứ 7","24/10/26","3","Giải đề toán","","","[https://thuvienhoclieu.com/de-cuong-on-tap-giua-hoc-ky-1-toan-4-nam-hoc-2026-2027-co-dap-an/](https://thuvienhoclieu.com/de-cuong-on-tap-giua-hoc-ky-1-toan-4-nam-hoc-2026-2027-co-dap-an/)","","","","","UNIT 6: OUR SCHOOL FACILITIES.\nBUILDING\nMOUNTAINS\nCITY\nTOWN\nVILLAGE\nWHERE'S YOUR SCHOOL? \nIT'S IN THE...\nHOW MANY...ARE THERE AT YOUR SCHOOL.\nTHERE ARE \nTHERE IS \nPLAYGROUND\nGARDEN\nBUILDING\nCOMPUTER ROOM","","","","","","",false,false,"","","","","","",false,false],["CN","25/10/26","4","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","01/11/26","5","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","15/11/26","6","Học bài mới: Tính chất giao hoán và kết hợp của phép công\n- Tìm số hạng khi biết tổng và hiệu","","","TRẢ BÀI BẢNG CƯU CHƯƠNG ĐỌC NHƯ ĐỌC RAP MỚI ĐƯỢC","","","","","Ôn tập tháng trong năm: tốt\nThứ trong tuần: tốt","Tiếp tục trả bài theo từng unit","","","","","",false,false,"","","","","","",false,false],["Thứ 7","21/11/26","7","Ôn bài tìm 2 số khi biết tổng và hiệu ","","Tốt","Học thuộc lòng bảng cửu chương","","","","","","","Tốt","Unit 6 Lesson 1","","","",false,false,"","","","","","",false,false],["CN","22/11/26","8","Học bài mới: Hai đường thẳng vuông góc, hai đường thẳng song song","Cần ôn lại","Tốt","Học thuộc lòng bảng cửu chương","","","","","","Cần học lại unit 12345 sau đó cho làm Big Quiz","Tốt","Unit 6 Lesson 2","","","",false,false,"","","","","","",false,false],["Thứ 7","05/12/26","1","Ôn tập toán: Hai đường thẳng vuông góc, hai đường thẳng song song","","Tốt","","","","","","Trả bài Unit 6, Ôn tập unit 12345","","Tốt","Dạy về phân biệt từ loại, chủ ngữ, ôn tobe, Học unit mới","","","",false,false,"","","","","","",false,false],["CN","06/12/26","2","","","","Giải đề toán 1 tiếng","","","","","Học về các từ loại: Danh Từ, Tính Từ, Động Từ, Chủ Ngữ","Cần ôn lại","Tốt","Ôn lại hết unit cũ đã học, Dạy Unit mới 1 tiếng","","","",false,false,"","","","","","",false,false],["Thứ 7","12/12/26","3","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","13/12/26","4","Giải đề toán lớp 4","","","","","","","","","","","Ôn lại hết unit cũ đã học, Dạy Unit mới 1 tiếng","","","",false,false,"","","","","","",false,false],["Thứ 7","19/12/26","5","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","20/12/26","6","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false]]},{"id":2045761085,"title":"SURI","hidden":false,"rows":[["[↩ VỀ TRANG CHỦ](#gid=1564811530)","","","NHẬT KÝ HỌC TẬP CỦA SURI - LỚP 5[TIẾNG ANH LỚP 5](https://docs.google.com/document/d/1MfISxS3lmiISJ_SBDUkUzGXYfe190Ujt2JosycdNRdA/edit?tab=t.0)","","","","","","","","","","","","","CHECKLIST SÁCH - SURI"],["","","","📚 MÔN TOÁN","","","","📝 MÔN TIẾNG VIỆT","","","","🌍 MÔN TIẾNG ANH [Lớp 5](https://drive.google.com/drive/u/0/folders/1ArJLoc_bl49-nHZazn03j9YDoEo6KtbM)","","","","","MÔN TOÁN","","","","","","","","MÔN TIẾNG ANH"],["Thứ","Ngày","Buổi","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN","Nội dung bài","Đánh giá / Lưu ý","Mức độ","BTVN/Buổi sau sẽ","","Tổng: 0","Đã biết: 0","Cần ôn: 0","","","","0%","","Tổng: 0","Đã biết: 0","Cần ôn: 0","","","","0%"],["Thứ 4","22/07/26","1","Bài 1: Ôn tập. ","Tính toán tốt","Tốt","Không","","","","","","","","","","Bài","Tên bài học","Đã biết?","Cần ôn?","Ngày học","Ngày ôn","Ghi chú","","Unit","Tên bài học","Đã biết?","Cần ôn?","Ngày học","Ngày ôn","Ghi chú"],["Thứ 2","27/07/26","2","Bài 2: Ôn tập phân số","Còn nhớ nhớ quên quên \n=> Ôn lại cho Suri, lưu ý giảng chậm lại cho Ri dể hiểu, thốg nhất 1 cách giải duy nhất","Cần giảng lại","Không","","","","","Unit 1: All About me!\n- Can you tell me about yourself? \n- Hello An, my name is Ri. I'm in class 5/4....","Cần ôn lại.","Khá","","","","",false,false,"","","","","","",false,false],["Thứ 2","03/08/26","3","- Toán ôn tập phân số.","Ổn biết làm bài đơn giản","Tốt","Không","","","","","- Chủ ngữ: I,we,you,they,he,she,it.\n- Tân ngữ me nằm trong câu\n- Khái niệm danh từ, động từ","nên cho bé ghi ra thay vì chỉ nói và cho bé nhớ","Khá"," Chủ ngữ: I,we,you,they,he,she,it.","","","",false,false,"","","","","","",false,false],["Thứ 2","10/08/26","4","- Giải vài bài tập tính toán phân số","- Biết làm.","Khá","Không","","","","","- Ôn tập chủ ngữ, các mẫu câu trong sách\n- Can you tell me about yourself!","","Khá","","","","",false,false,"","","","","","",false,false],["Thứ 4","12/08/26","5","- Tính phép chia phân số, Ôn chu vi diện tích, hình vuông.","","Khá","- Chu vi diện tích, hình vuông.","","","","","- Ôn tập chủ ngữ, các mẫu câu trong sách\n- Can you tell me about yourself!\n- Chủ ngữ => Tốt\n- Các từ để hỏi, chỉ đọc chưa học.\n- Các thứ trong tuần, đọc tốt, chưa thuộc rõ cần ôn","","Khá","Các thứ trong tuần, đọc tốt, chưa thuộc rõ cần ôn ","","","",false,false,"","","","","","",false,false],["CN","06/09/26","6","","","","Không","","","","","12 months of the year ,\nChép bài các từ: Live in, countryside, city, house, i live in the contryside, mountains, village.","Cần ôn lại phần 12 months of a year\nVà chép lại ít lần các từ đã học","Tốt","","","","",false,false,"","","","","","",false,false],["Thứ 7","12/09/26","7","Ôn lại phép tính giữa các phân số, làm dạng bài phép tính phân số đa thức","Cần nhắc lại","Tốt","Không","","","","","Học các ngày trong tuần, ôn tập các từ\nChép bài các từ: Live in, countryside, city, house, i live in the contryside, mountains, village.","","Cần giảng lại","","","","",false,false,"","","","","","",false,false],["CN","13/09/26","8","Học bài mới: Hỗn số\nÔn dạng bài đặt nhân tử chung","Cần ôn lại","Khá","Không","","","","","Học từ vựng mới: CHủ đề Sports: Go jogging, Go walking, go swimming, go running, go cycling, go biking, table tennis, Play basketball, 7 days of a week.","Giao btvn ","Cần giảng lại","Học từ vựng mới: CHủ đề Sports: Go jogging, Go walking, go swimming, go running, go cycling, go biking, table tennis, Play basketball, 7 days of a week. về nhà học thứ 7 tuần sau trả bài","","","",false,false,"","","","","","",false,false],["Thứ 7","19/09/26","1","Ôn tập phân số, chỉ suri cách cộng hai phân số khác mẫu.","","","","","","","","Dạy thì hiện tại đơn chỉ chia động từ tobe thôi, ôn lại từ vựng chủ đề places: Live in, countryside, city, house, i live in the contryside, mountains, village. Thuộc từ vựng 7 ngày trong tuần","Giao btvn ","Khá","Thì hiện tại đơn chỉ chia động từ tobe thôi","","","",false,false,"","","","","","",false,false],["Thứ 7","26/09/26","2","Ôn tập hỗn số, học bài mới: Số thập phân","Tốt, giảng sơ lại thôi","Tốt","","","","","","- Ôn các mẫu câu unit 1\nCan you tell me about yourself?\nWhat is your favourite sport/food/animal/colour?","Giao btvn cn trả bài, học bài mới","Khá","Can you tell me about yourself?\nWhat is your favourite sport/food/animal/colour?","","","",false,false,"","","","","","",false,false],["CN","27/09/26","3","","","","","","","","","Unit 2: Our homes\nFlat, House, building, Tower\nDo you live in this/that ....? \nYes, I do. \nNo, I don't.\nLession 2: Near, kilometre, address, Street\nWhat's your address? \nIt's 45 Ba Trieu Street","Cần ôn lại","Khá","Unit 2: Our homes\nFlat, House, building, Tower\nDo you live in this/that ....? \nYes, I do. \nNo, I don't.\nLession 2: Near, kilometre, address, Street\nWhat's your address? \nIt's 45 Ba Trieu Street","","","",false,false,"","","","","","",false,false],["Thứ 7","03/10/26","4","","Ôn toán vào buổi tiếp theo!","","","","","","","Ôn tập, Unit 2: Our homes\nFlat, House, building, Tower\nDo you live in this/that ....? \nYes, I do. \nNo, I don't.\nLession 2: Near, kilometre, address, Street\nWhat's your address? \nIt's 45 Ba Trieu Street\nDạy bài mới: Unit 3 My foreign friends\nVocab: Australian, American, Japanese, Malaysian,\nCấu trúc: What nationality is he/she?\n=> He is\nCấu trúc dạy thêm: Where are you from?\n=> I'm from Việt Nam","Cần ôn lại","Khá","Dạy bài mới: Unit 3 My foreign friends\nVocab: Australian, American, Japanese, Malaysian,\nCấu trúc: What nationality is he/she?\n=> He is\nCấu trúc dạy thêm: Where are you from?\n=> I'm from Việt Nam","","","",false,false,"","","","","","",false,false],["CN","04/10/26","5","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","10/10/26","6","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","17/10/26","7","","","","","","","","","Ôn tập Unit 1 vs 2, worksheet","Tốt, cần dạy unit mới","","","","","",false,false,"","","","","","",false,false],["CN","18/10/26","8","","","","","","","","","Ôn tậạp worksheet unit 2, dạy unit mới\nWhat do you like doing in your free time?\nI like + Ving\nLesson 2: What do you do at the weekend?\nI usually/sometimes/often/rarely/always/never...","Cần ôn lại","Khá","What do you like doing in your free time?\nI like + Ving\nLesson 2: What do you do at the weekend?\nI usually/sometimes/often/rarely/always/never...","","","",false,false,"","","","","","",false,false],["Thứ 7","24/10/26","1","Giải đề toán","","","[https://vndoc.com/60-de-thi-giua-hoc-ki-1-mon-toan-lop-5-132480?srsltid=AYCX9vLxZ4IdPkONgmCoFwkQF72g6dTc1cX0e7yEJHN0N5vX-hC43LSM](https://vndoc.com/60-de-thi-giua-hoc-ki-1-mon-toan-lop-5-132480?srsltid=AYCX9vLxZ4IdPkONgmCoFwkQF72g6dTc1cX0e7yEJHN0N5vX-hC43LSM)","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","25/10/26","2","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["Thứ 7","31/10/26","3","Giải đề toán trên trường","Tốt cần ôn lại và dạy thêm 2 dạng bài giải mới nữa","Khá","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","01/11/26","4","Ôn tập phép nhân số thập phân","","Tốt","","","","","","Tiếng anh Unit 5: My future job\nWhat do you like to be in the future?\n- I'd like to be a......\nFirefighter, gardener, reporter, Writer","[https://englishg5unit5-sepia.vercel.app/](https://englishg5unit5-sepia.vercel.app/)","","[https://thuvienhoclieu.com/bai-tap-bo-tro-tieng-anh-5-global-unit-5-my-future-job-co-dap-an-chi-tiet/](https://thuvienhoclieu.com/bai-tap-bo-tro-tieng-anh-5-global-unit-5-my-future-job-co-dap-an-chi-tiet/)","","","",false,false,"","","","","","",false,false],["Thứ 7","14/11/26","5","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","15/11/26","6","Học 4 dạng phép nhân phân số thập phân","Cần ôn lại","Tốt","","","","","","Trả bài unit 1","Trả bài tiếp unit 2","","","","","",false,false,"","","","","","",false,false],["Thứ 7","21/11/26","7","Ôn bài các dạng phép chia số thập phân","","Tốt","","","","","","Trả bài Unit? về where is the computer room?","Chưa thuộc","","","","","",false,false,"","","","","","",false,false],["CN","22/11/26","8","","","","","","","","","Ôn tập Unit 12345, ","","","Dặn về học bài Unit 6,","","","",false,false,"","","","","","",false,false],["Thứ 7","05/12/26","1","","","","Ôn bài cũ, dạy bài mới","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","06/12/26","2","Dạy bài hình tròn, chu vi hình tròn","","Tốt","Giải đề toán thi cuối kì 1","","","","","Trả bài unit 6","","","Ôn lại unit từ 1-6 nếu còn thời gian","","","",false,false,"","","","","","",false,false],["Thứ 7","12/12/26","3","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","13/12/26","4","","","","","","","","","","","","Ôn lại hết unit cũ đã học, Dạy Unit mới 1 tiếng","","","",false,false,"","","","","","",false,false],["Thứ 7","19/12/26","5","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false],["CN","20/12/26","6","","","","","","","","","","","","","","","",false,false,"","","","","","",false,false]]},{"id":1754296004,"title":"ĐIỂM DANH","hidden":false,"rows":[["[↩ VỀ TRANG CHỦ](#gid=1564811530)","","","Điểm danh","","","","","","","","","","Tổng"],["Suri","","","Rio","","","","Bối","","","","","","9.300.000 ₫"],["Buổi","Thứ","Ngày","Buổi","Ngày","Học Phí","","Buổi","Thứ","Ngày","Học Phí"],["1","Thứ 4","22/07/26","1","22/07/26","","","1","Thứ 4","22/07/26"],["2","Thứ 2","27/07/26","2","27/07/26","","","2","Thứ 2","27/07/26"],["3","Thứ 2","03/08/26","3","03/08/26","","","3","Thứ 2","03/08/26"],["4","Thứ 2","10/08/26","4","10/08/26","","","4","Thứ 2","10/08/26"],["5","Thứ 4","12/08/26","5","12/08/26","","","5","Thứ 4","12/08/26"],["6","CN","06/09/26","6","06/09/26","","","6","Thứ 2","17/08/26","Đã nhận","900.000 ₫"],["7","Thứ 7","12/09/26","7","12/09/26","","","1","CN","06/09/26"],["8","CN","13/09/26","8","13/09/26","Đã nhận","2.000.000 ₫","2","Thứ 7","12/09/26"],["1","Thứ 7","19/09/26","1","19/09/26","","","3","CN","13/09/26"],["2","Thứ 7","26/09/26","2","26/09/26","","","4","Thứ 7","19/09/26"],["3","CN","27/09/26","3","27/09/26","","","5","Thứ 7","26/09/26"],["4","Thứ 7","03/10/26","4","03/10/26","","","6","CN","27/09/26"],["5","CN","04/10/26","5","04/10/26","","","7","Thứ 7","03/10/26"],["6","Thứ 7","10/10/26","6","10/10/26","","","8","CN","04/10/26","Đã nhận","1.200.000 ₫"],["7","Thứ 7","17/10/26","7","17/10/26","","","1","Thứ 7","10/10/26"],["8","CN","18/10/26","8","18/10/26","Đã nhận","2.000.000 ₫","2","Thứ 7","17/10/26"],["1","Thứ 7","24/10/26","1","24/10/26","","","3","Thứ 7","24/10/26"],["2","CN","25/10/26","2","25/10/26","","","4","CN","25/10/26"],["3","Thứ 7","31/10/26","3","31/10/26","","","5","CN","01/11/26"],["4","CN","01/11/26","4","01/11/26","","","6","CN","15/11/26"],["5","Thứ 7","14/11/26","5","14/11/26","","","7","Thứ 7","21/11/26"],["6","CN","15/11/26","6","15/11/26","","","8","CN","22/11/26","Đã nhận","1.200.000 ₫"],["7","Thứ 7","21/11/26","7","21/11/26","","","1","Thứ 7","05/12/26"],["8","CN","22/11/26","8","22/11/26","Đã nhận","2.000.000 ₫","2","CN","06/12/26"],["1","Thứ 7","05/12/26","1","05/12/26","","","3","Thứ 7","12/12/26"],["2","CN","06/12/26","2","06/12/26","","","4","CN","13/12/26"],["3","Thứ 7","12/12/26","3","12/12/26","","","5","Thứ 7","19/12/26"],["4","CN","13/12/26","4","13/12/26","","","6","CN","20/12/26"],["5","Thứ 7","19/12/26","5","19/12/26"],["6","CN","20/12/26","6","20/12/26"]]},{"id":284776010,"title":"TỪ VỰNG","hidden":false,"rows":[["Vocabulary GRADE 2,4,5"],["No.","Keywords & Phrases","","Pronunciation\n(IPA)","Meanings","Word Family","Contextual Examples","Note","Progress","Dictionary","Categories","Origin & Evidence"],["1","city","city","/sɪtɪ/","thành phố","","I live in the city.","Từ vựng lớp 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/city)"],["2","class","class","","lớp học","","I'm in Class 5A.","","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/class)"],["3","countryside","countryside","","nông thôn","","I live in the countryside.","","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/countryside)"],["4","dolphin","dolphin","","cá heo","","It's a dolphin.","","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/dolphin)"],["5","pink","pink","","hồng","","My favourite colour is pink.","","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/pink)"],["6","sandwich","sandwich","","sandwich","","I like sandwiches.","","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/sandwich)"],["7","table tennis","table tennis","","bóng bàn","","I like table tennis.","","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/table tennis)"],["8","Can you tell me about yourself? I'm in ... / I live in the ...","Can you tell me about yourself? I'm in ... / I live in the ...","","Bạn có thể giới thiệu đôi chút về bản thân được không? Tôi đang ở... / Tôi sống ở...","","Can you tell me about yourself? I'm in Class 5B. I live in the city.","","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/can you tell me about yourself? i'm in ... / i live in the ...)"],["9","What's your favourite ...? It's ...","What's your favourite ...? It's ...","","Món yêu thích của bạn là gì...? Đó là...","","What's your favourite colour? It's pink.","","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/what's your favourite ...? it's ...)"],["10","building","building","","xây dựng","","I live in this building.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/building)"],["11","flat","flat","","phẳng","","I live in that flat.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/flat)"],["12","house","house","","căn nhà","","Do you live in this house?","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/house)"],["13","tower","tower","","tháp","","He lives in a tower.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/tower)"],["14","twenty-three (23)","twenty-three (23)","","hai mươi ba (23)","","It's 23 Queen Street.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/twenty-three (23))"],["15","thirty-eight (38)","thirty-eight (38)","","ba mươi tám (38)","","It's 38 Dien Bien Street.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/thirty-eight (38))"],["16","ninety-three (93)","ninety-three (93)","","chín mươi ba (93)","","It's 93 Oxford Street.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/ninety-three (93))"],["17","one hundred and sixteen (116)","one hundred and sixteen (116)","","một trăm mười sáu (116)","","It's 116 Hoa Binh Street.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/one hundred and sixteen (116))"],["18","Do you live in this / that ...? Yes, I do. / No, I don't.","Do you live in this / that ...? Yes, I do. / No, I don't.","","Bạn sống ở đâu...? Vâng, tôi sống ở đó. / Không, tôi không sống ở đó.","","Do you live in this building? Yes, I do.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/do you live in this / that ...? yes, i do. / no, i don't.)"],["19","What's your address? It's ...","What's your address? It's ...","","Địa chỉ của bạn là gì? Đó là...","","What's your address? It's 23 Queen Street.","Unit 2","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/what's your address? it's ...)"],["20","American","American","","người Mỹ","","He's American.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/american)"],["21","Australian","Australian","","Úc","","She's Australian.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/australian)"],["22","Japanese","Japanese","","Tiếng Nhật","","He's Japanese.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/japanese)"],["23","Malaysian","Malaysian","","Malaysia","","She's Malaysian.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/malaysian)"],["24","active","active","","tích cực","","He's active.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/active)"],["25","clever","clever","/ˈklɛvɚ/","thông minh","","She's clever.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/clever)"],["26","friendly","friendly","","thân thiện","","She's friendly.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/friendly)"],["27","helpful","helpful","","hữu ích","","He's helpful.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/helpful)"],["28","What nationality is he / she? He's / She's ...","What nationality is he / she? He's / She's ...","","Anh ấy/Cô ấy mang quốc tịch gì? Anh ấy/Cô ấy là...","","What nationality is he? He's Australian.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/what nationality is he / she? he's / she's ...)"],["29","What's he / she like? He's / She's ...","What's he / she like? He's / She's ...","","Anh ấy/Cô ấy như thế nào? Anh ấy/Cô ấy...","","What's she like? She's friendly.","Unit 3","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/what's he / she like? he's / she's ...)"],["30","go for a walk","go for a walk","","đi dạo","","I like going for a walk.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/go for a walk)"],["31","play the violin","play the violin","","chơi vĩ cầm","","She likes playing the violin.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/play the violin)"],["32","surf the Internet","surf the Internet","","lướt Internet","","He likes surfing the Internet.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/surf the internet)"],["33","water the flowers","water the flowers","","tưới hoa","","I like watering the flowers.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/water the flowers)"],["34","always","always","","luôn luôn","","I always listen to music.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/always)"],["35","often","often","/ˈɑf(t)ən/","thường","","I often play table tennis.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/often)"],["36","sometimes","sometimes","/ˈsʌmtaɪmz/","Thỉnh thoảng","","She sometimes plays the violin.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/sometimes)"],["37","usually","usually","","thường xuyên","","I usually water the flowers.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/usually)"],["38","What do you like doing in your free time? I like ...","What do you like doing in your free time? I like ...","","Bạn thích làm gì vào thời gian rảnh? Tôi thích...","","What do you like doing in your free time? I like playing the violin.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/what do you like doing in your free time? i like ...)"],["39","What do you do at the weekend? I ...","What do you do at the weekend? I ...","","Bạn làm gì vào cuối tuần? Tôi...","","What do you do at the weekend? I usually listen to music.","Unit 4","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/what do you do at the weekend? i ...)"],["40","firefighter","firefighter","","lính cứu hỏa","noun","I'd like to be a firefighter.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/firefighter)"],["41","gardener","gardener","","người làm vườn","noun","I'd like to be a gardener.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/gardener)"],["42","reporter","reporter","","phóng viên","","She'd like to be a reporter.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/reporter)"],["43","writer","writer","","nhà văn","noun","He'd like to be a writer.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/writer)"],["44","grow flowers","grow flowers","","trồng hoa","","I'd like to grow flowers.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/grow flowers)"],["45","report the news","report the news","","đưa tin","","She'd like to report the news.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/report the news)"],["46","teach children","teach children","","dạy trẻ em","","I'd like to teach children.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/teach children)"],["47","write stories","write stories","","viết truyện","","He'd like to write stories.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/write stories)"],["48","What would you like to be in the future? I'd like to be a ...","What would you like to be in the future? I'd like to be a ...","","Bạn muốn trở thành gì trong tương lai? Tôi muốn trở thành một...","","What would you like to be in the future? I'd like to be a doctor.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/what would you like to be in the future? i'd like to be a ...)"],["49","Why would you like to be a ...? Because I'd like to ...","Why would you like to be a ...? Because I'd like to ...","","Tại sao bạn muốn trở thành...? Bởi vì tôi muốn...","","Why would you like to be a teacher? Because I'd like to teach children.","Unit 5","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/why would you like to be a ...? because i'd like to ...)"],["50","first floor","first floor","","tầng một","noun","It's on the first floor.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/first floor)"],["51","ground floor","ground floor","","tầng trệt","","It's on the ground floor.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/ground floor)"],["52","second floor","second floor","","tầng hai","","It's on the second floor.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/second floor)"],["53","third floor","third floor","","tầng ba","","It's on the third floor.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/third floor)"],["54","go along","go along","","đi theo","","Go along the corridor.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/go along)"],["55","go downstairs","go downstairs","","đi xuống cầu thang","","Go downstairs and turn left.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/go downstairs)"],["56","go past","go past","","đi qua","","Go past the library.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/go past)"],["57","go upstairs","go upstairs","","lên lầu","","Go upstairs.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/go upstairs)"],["58","Where's the ...? It's on the ...","Where's the ...? It's on the ...","","Cái... ở đâu? Nó ở trên...","","Where's the library? It's on the second floor.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/where's the ...? it's on the ...)"],["59","Could you tell me the way to the computer room, please?","Could you tell me the way to the computer room, please?","","Bạn có thể chỉ cho tôi đường đến phòng máy tính được không?","","Could you tell me the way to the computer room, please? Go upstairs.","Unit 6","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/could you tell me the way to the computer room, please?)"],["60","do projects","do projects","","thực hiện các dự án","","He likes doing projects.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/do projects)"],["61","play games","play games","","chơi game","","She likes playing games.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/play games)"],["62","read books","read books","","đọc sách","","I like reading books.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/read books)"],["63","solve maths problems","solve maths problems","","giải các bài toán toán học","","He likes solving maths problems.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/solve maths problems)"],["64","difficult","difficult","","khó ","","It's difficult.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/difficult)"],["65","easy","easy","","dễ","","It's easy.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/easy)"],["66","fun","fun","","vui vẻ","","It's fun.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/fun)"],["67","good for group work","good for group work","","Thích hợp cho làm việc nhóm","","It's good for group work.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/good for group work)"],["68","useful","useful","","hữu ích","","It's useful.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/useful)"],["69","interesting","interesting","","hấp dẫn","","It's interesting.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/interesting)"],["70","What school activity does he / she like? He / She likes ...","What school activity does he / she like? He / She likes ...","","Cậu ấy/Cô ấy thích hoạt động ngoại khóa nào ở trường? Cậu ấy/Cô ấy thích...","","What school activity does he like? He likes reading books.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/what school activity does he / she like? he / she likes ...)"],["71","Why does he / she like ...? Because he / she thinks it's ...","Why does he / she like ...? Because he / she thinks it's ...","","Tại sao anh ấy/cô ấy lại thích...? Bởi vì anh ấy/cô ấy nghĩ rằng nó...","","Why does he like solving maths problems? Because he thinks it's useful.","Unit 7","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/why does he / she like ...? because he / she thinks it's ...)"],["72","above","above","","bên trên","","The picture is above the window.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/above)"],["73","beside","beside","","bên cạnh","","The map is beside the board.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/beside)"],["74","in front of","in front of","","trước mặt","","The pens are in front of the clock.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/in front of)"],["75","under","under","","dưới","adjective, adverb, preposition","The erasers are under the desk.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/under)"],["76","crayon","crayon","","bút chì màu","","It's a crayon.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/crayon)"],["77","glue stick","glue stick","","que keo","","It's a glue stick.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/glue stick)"],["78","pencil sharpener","pencil sharpener","","gọt bút chì","","It's a pencil sharpener.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/pencil sharpener)"],["79","set square","set square","","thước vuông","","It's a set square.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/set square)"],["80","Where are the ...? They're ...","Where are the ...? They're ...","","Họ ở đâu...? Họ...","","Where are the maps? They're beside the board.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/where are the ...? they're ...)"],["81","Whose ... is this? It's ...","Whose ... is this? It's ...","","Cái này... là của ai vậy? Nó là...","","Whose crayon is this? It's Linh's.","Unit 8","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/whose ... is this? it's ...)"],["82","aquarium","aquarium","","bể cá","","We were at the aquarium.","Unit 9","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/aquarium)"],["83","campsite","campsite","","khu cắm trại","","They were at the campsite.","Unit 9","","[Tra từ điển ↗](https://www.oxfordlearnersdictionaries.com/definition/english/campsite)"]]},{"id":2065940847,"title":"LESSON PLAN","hidden":false,"rows":[["Lesson plan Tiếng Anh"],["Thời gian","Topic","Bước dạy (Theo chuẩn Traditional)","Kỹ thuật & Thao tác thực tế (Canva Board & Vở)"],["00:00 - 00:15","Dạy từ","Hướng dẫn trực tiếp / Nạp từ mới","• Dán Hình + Từ vựng: Dán 4–5 hình kèm từ mới lên Canva Board.\n\n• Luyện âm (3 tông giọng): GV đọc mẫu, bé lặp lại theo 3 tông giọng \n\n• Đánh vần (Spelling): Bé tự đánh vần từng chữ cái (e.g., E-L-E-P-H-A-N-T) để ghim mặt chữ."],["00:15 - 00:30","Áp dụng","Luyện tập có hướng dẫn / Active Recall","Áp dụng Fading Prompts trên Canva Board:\n\n• Cấp 1: GV xóa từ, giữ lại hình =>  Bé nhìn hình đọc từ.\n\n• Cấp 2: GV xóa phụ âm (e.g., E_e_h_n_) => Bé đọc và gõ chữ còn thiếu.\n\n• Cấp 3: GV nhảy Laser Pointer ngẫu nhiên => Bé phản xạ đọc từ trong 1 giây."],["00:30 - 00:45","Ôn tập & kiểm tra","Thực hành độc lập & Ôn tập chốt bài","• Blank Test: Kéo sang vùng bảng trắng tinh, bé ấn T tự tay gõ lại 100% từ vựng từ trí nhớ.\n\n• Mẫu câu: GV gõ câu khuyết It is a _____ .  =>  Bé tự điền/gõ hoàn chỉnh câu.\n\n• Chốt bài: Lướt lại góc bảng trắng, bé đọc to lại lần cuối toàn bộ từ vựng và mẫu câu đã thuộc."]]},{"id":916458617,"title":"KHO TÀI LIỆU","hidden":false,"rows":[["KHO TÀI LIỆU - LỚP 2","","","","","","KHO TÀI LIỆU - LỚP 4","","","","","","KHO TÀI LIỆU - LỚP 5"],["No.","TÊN","PHÂN LOẠI","URL","GHI CHÚ","","No.","TÊN","PHÂN LOẠI","URL","GHI CHÚ","","No.","TÊN","PHÂN LOẠI","URL","GHI CHÚ"],["","","TIẾNG ANH","","","","","","","","","","1","SGK TOÁN","TOÁN","[https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-5-tap-mot.4699756373#page=0](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-5-tap-mot.4699756373#page=0)"]]},{"id":1908002373,"title":"DRAFT","hidden":false,"rows":[]}]}</script>
@@ -1916,11 +1894,11 @@
         const mdMatch = s.match(/^\[([\s\S]+?)\]\((https?:\/\/[^\s)]+)\)$/);
         if (mdMatch) {
           const label = mdMatch[1].replace(/\s+/g, ' ').trim();
-          const shortLabel = label.startsWith('http') ? 'Mở liên kết' : (label.length > 36 ? label.slice(0, 34) + '…' : label);
+          const shortLabel = label.startsWith('http') ? 'Link' : (label.length > 32 ? label.slice(0, 30) + '…' : label);
           return `<a class="cell-link" href="${escapeHtml(mdMatch[2])}" target="_blank" rel="noopener">${escapeHtml(shortLabel)} ↗</a>`;
         }
         if (/^https?:\/\/\S+$/.test(s)) {
-          return `<a class="cell-link" href="${escapeHtml(s)}" target="_blank" rel="noopener">Mở tài liệu ↗</a>`;
+          return `<a class="cell-link" href="${escapeHtml(s)}" target="_blank" rel="noopener">↗</a>`;
         }
         return escapeHtml(s);
       }
@@ -2092,7 +2070,7 @@
             if (e.review) {
               items.push({
                 student: st.title,
-                subject: 'Tiếng Anh',
+                subject: 'TA',
                 subjectKey: 'eng',
                 label: formatChecklistLabel(e),
                 date: e.reviewDate || '',
@@ -2125,7 +2103,7 @@
             if (/cần giảng lại|cần ôn/i.test(l.engLevel + ' ' + l.engNote) && l.engTopic) {
               notes.push({
                 student: st.title,
-                subject: 'Tiếng Anh',
+                subject: 'TA',
                 label: l.engTopic.replace(/^"|"$/g, '').split('\n')[0].slice(0, 56),
                 date: l.date,
                 source: 'log',
@@ -2143,37 +2121,31 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
+        showToast._timer = setTimeout(() => el.classList.remove('show'), 2000);
       }
 
       function updateSyncUI() {
         const dot = document.getElementById('syncDot');
         const txt = document.getElementById('syncStatusText');
-        const sub = document.getElementById('syncSubText');
         const heroBadge = document.getElementById('heroQueueBadge');
 
         if (isSyncing) {
           dot.className = 'sync-dot syncing';
-          txt.textContent = 'Đang đồng bộ...';
-          sub.textContent = 'Đang trao đổi dữ liệu với Google Sheet';
-          heroBadge.textContent = 'Đang đồng bộ...';
+          txt.textContent = 'Sync...';
+          heroBadge.textContent = 'Sync...';
           return;
         }
 
         if (!apiUrl) {
           dot.className = 'sync-dot offline';
-          txt.textContent = syncQueue.length > 0 ? `Cục bộ (${syncQueue.length} chờ lưu)` : 'Chế độ Offline / Cục bộ';
-          sub.textContent = 'Mọi chỉnh sửa đã lưu tức thì vào thiết bị.';
-          heroBadge.textContent = syncQueue.length ? `${syncQueue.length} thay đổi chờ Sync` : 'Offline Ready';
+          txt.textContent = syncQueue.length > 0 ? `${syncQueue.length}` : 'Offline';
+          heroBadge.textContent = syncQueue.length ? `${syncQueue.length}` : 'Offline';
           return;
         }
 
         dot.className = syncQueue.length > 0 ? 'sync-dot offline' : 'sync-dot';
-        txt.textContent = syncQueue.length > 0 ? `Chờ đẩy (${syncQueue.length} mục)` : 'Đã kết nối Sheet';
-        const dt = appState.updatedAt ? new Date(appState.updatedAt) : null;
-        const timeStr = dt && !isNaN(dt) ? dt.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
-        sub.textContent = timeStr ? `Cập nhật gần nhất lúc ${timeStr}` : 'Đồng bộ hai chiều đang bật';
-        heroBadge.textContent = syncQueue.length > 0 ? `${syncQueue.length} chờ đồng bộ` : 'Two-Way Live ✓';
+        txt.textContent = syncQueue.length > 0 ? `${syncQueue.length}` : 'Sync ✓';
+        heroBadge.textContent = syncQueue.length > 0 ? `${syncQueue.length}` : 'Sync ✓';
       }
 
       async function dispatchWriteOp(op, toastText) {
@@ -2183,7 +2155,7 @@
         if (!apiUrl || !navigator.onLine) {
           syncQueue.push(op);
           saveQueue();
-          if (toastText) showToast(`${toastText} (đã lưu cục bộ)`);
+          if (toastText) showToast('✓');
           return;
         }
 
@@ -2202,15 +2174,15 @@
           });
           const json = await res.json();
           if (!json || !json.ok) {
-            throw new Error((json && json.error) || 'Lỗi phản hồi từ SyncAPI');
+            throw new Error((json && json.error) || 'Sync error');
           }
           syncQueue = [];
           saveQueue();
-          if (toastText) showToast(`${toastText} • Đã lưu lên Sheet ✓`);
+          if (toastText) showToast('Sync ✓');
         } catch (err) {
           syncQueue.push(op);
           saveQueue();
-          showToast('Mạng chậm — đã lưu tạm và sẽ đồng bộ lại');
+          showToast('Offline');
         } finally {
           isSyncing = false;
           updateSyncUI();
@@ -2242,7 +2214,7 @@
           const res = await fetch(url, { method: 'GET' });
           const json = await res.json();
           if (!json || !json.ok || !Array.isArray(json.tabs)) {
-            throw new Error((json && json.error) || 'Dữ liệu trả về không hợp lệ');
+            throw new Error('Invalid');
           }
           appState = {
             spreadsheetId: json.spreadsheetId || appState.spreadsheetId,
@@ -2255,9 +2227,9 @@
           }
           saveLocalState();
           renderAll();
-          if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất từ Google Sheet ✓');
+          if (!silent) showToast('Sync ✓');
         } catch (err) {
-          if (!silent) showToast('Không thể kết nối SyncAPI: ' + (err.message || 'Kiểm tra URL'));
+          if (!silent) showToast('Error');
         } finally {
           isSyncing = false;
           updateSyncUI();
@@ -2279,12 +2251,12 @@
       function getTabBadgeCount(tabObj) {
         if (tabObj.title === 'TRANG CHỦ') {
           const rev = collectAllReviewItems().length;
-          return rev > 0 ? `${rev} ôn` : '';
+          return rev > 0 ? String(rev) : '';
         }
         if (isStudentTab(tabObj)) {
           const p = parseStudentData(tabObj);
           const rev = p.mathChecklist.filter((x) => x.review).length + p.engChecklist.filter((x) => x.review).length;
-          return rev > 0 ? `${rev} ôn` : `${p.logs.length}b`;
+          return rev > 0 ? String(rev) : `${p.overallPct}%`;
         }
         if (tabObj.title === 'TỪ VỰNG') {
           const cnt = Math.max(0, (tabObj.rows || []).length - 2);
@@ -2349,11 +2321,11 @@
         const label = document.getElementById('calMonthLabel');
         const grid = document.getElementById('calGrid');
         const info = document.getElementById('calSelectedInfo');
-        label.textContent = `Tháng ${calMonth + 1}, ${calYear}`;
+        label.textContent = `${String(calMonth + 1).padStart(2, '0')}/${calYear}`;
 
         const lessonMap = buildLessonDateMap();
         const firstDay = new Date(calYear, calMonth, 1);
-        const startOffset = (firstDay.getDay() + 6) % 7; // Mon = 0
+        const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
         const prevDays = new Date(calYear, calMonth, 0).getDate();
 
@@ -2391,8 +2363,8 @@
           const k = `${selDt.getFullYear()}-${selDt.getMonth()}-${selDt.getDate()}`;
           const hits = lessonMap.get(k) || [];
           if (hits.length > 0) {
-            info.innerHTML = `Ngày <strong class="tabular">${escapeHtml(selectedDateStr)}</strong>: ` +
-              hits.map((h) => `<button type="button" style="text-decoration:underline;font-weight:800;color:var(--ink-primary);padding:2px 4px;" data-jump-student="${escapeHtml(h.student)}">${escapeHtml(h.student)} (Buổi ${escapeHtml(h.log.session || '?')})</button>`).join(', ');
+            info.innerHTML = `<span class="tabular">${escapeHtml(selectedDateStr)}</span> • ` +
+              hits.map((h) => `<button type="button" class="badge badge-upcoming" style="cursor:pointer;" data-jump-student="${escapeHtml(h.student)}">${escapeHtml(h.student)}</button>`).join(' ');
             info.querySelectorAll('[data-jump-student]').forEach((el) => {
               el.addEventListener('click', () => {
                 studentSubView = 'logs';
@@ -2400,7 +2372,7 @@
               });
             });
           } else {
-            info.innerHTML = `Ngày <strong class="tabular">${escapeHtml(selectedDateStr)}</strong>: Chưa có nhật ký buổi học.`;
+            info.innerHTML = '';
           }
         }
       }
@@ -2414,7 +2386,7 @@
         countEl.textContent = String(fallbackReviews.length);
 
         if (fallbackReviews.length === 0) {
-          listEl.innerHTML = `<div class="empty-box" style="padding:16px;"><p style="margin:0;font-size:0.8rem;">✓ Tất cả học sinh đều nắm vững bài, chưa có mục Cần ôn.</p></div>`;
+          listEl.innerHTML = `<div class="empty-box" style="padding:12px;"><span class="badge badge-known">✓</span></div>`;
           return;
         }
 
@@ -2424,7 +2396,7 @@
             <button type="button" class="task-mini-item" data-review-jump="${escapeHtml(item.student)}" data-review-src="${item.source}">
               <div style="min-width:0;">
                 <strong>${escapeHtml(item.label)}</strong>
-                <small>${escapeHtml(item.student)}${item.date ? ' • ' + escapeHtml(item.date) : ''}</small>
+                <small class="tabular">${escapeHtml(item.student)}${item.date ? ' • ' + escapeHtml(item.date) : ''}</small>
               </div>
               <span class="badge ${subjClass}">${escapeHtml(item.subject)}</span>
             </button>
@@ -2441,8 +2413,7 @@
 
       // ================= VIEW 1: TRANG CHỦ =================
       function renderHomeView() {
-        document.getElementById('pageTitle').textContent = 'Trang chủ Gia Sư';
-        document.getElementById('pageSubtitle').textContent = 'Tổng quan tiến độ học tập, điểm danh & bài cần ôn của Rio, Bối, Suri';
+        document.getElementById('pageTitle').textContent = 'TRANG CHỦ';
 
         const students = getStudentTabs().map(parseStudentData);
         const totalSessions = students.reduce((acc, s) => acc + s.logs.length, 0);
@@ -2459,9 +2430,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
             <div class="kpi-body">
-              <div class="kpi-value tabular">${totalSessions} buổi</div>
-              <div class="kpi-title">Tổng buổi đã dạy</div>
-              <div class="kpi-sub">${students.map((s) => `${s.title}: ${s.logs.length}`).join(' • ')}</div>
+              <div class="kpi-value tabular">${avgProgress}%</div>
+              <div class="kpi-title">Đã biết</div>
             </div>
           </div>
           <div class="kpi-card">
@@ -2469,9 +2439,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
             </div>
             <div class="kpi-body">
-              <div class="kpi-value tabular">${reviewItems.length} bài</div>
-              <div class="kpi-title">Mục Checklist Cần ôn</div>
-              <div class="kpi-sub">Tiến độ trung bình: ${avgProgress}% hoàn thành</div>
+              <div class="kpi-value tabular">${reviewItems.length}</div>
+              <div class="kpi-title">Cần ôn</div>
             </div>
           </div>
           <div class="kpi-card">
@@ -2480,13 +2449,11 @@
             </div>
             <div class="kpi-body">
               <div class="kpi-value tabular">${escapeHtml(totalTuition)}</div>
-              <div class="kpi-title">Học phí tích lũy</div>
-              <div class="kpi-sub">Chu kỳ thu mỗi 8 buổi / học sinh</div>
+              <div class="kpi-title">${totalSessions} • RIO • BỐI • SURI</div>
             </div>
           </div>
         `;
 
-        // Monthly activity chart from actual study log dates
         const monthBuckets = new Map();
         for (const s of students) {
           for (const l of s.logs) {
@@ -2509,11 +2476,8 @@
         document.getElementById('midSection').innerHTML = `
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">Nhịp độ buổi dạy theo tháng</h3>
-                <p class="card-subtitle">Tổng hợp trực tiếp từ nhật ký Rio, Bối & Suri</p>
-              </div>
-              <span class="badge badge-known tabular">Đỉnh: ${chartData[peakIdx].count} buổi</span>
+              <h3 class="card-title">Toán • TA</h3>
+              <span class="badge badge-known tabular">${chartData[peakIdx].count}</span>
             </div>
             <div class="chart-stage" id="homeBarChart">
               ${chartData.map((d, idx) => {
@@ -2521,9 +2485,7 @@
                 return `
                   <div class="bar-col ${idx === peakIdx ? 'highlighted' : ''}" data-bar-idx="${idx}" role="button" tabindex="0">
                     <div class="bar-track">
-                      <div class="bar-fill" style="height:${hPct}%;">
-                        <div class="bar-tooltip">${d.label}: ${d.count} buổi học</div>
-                      </div>
+                      <div class="bar-fill" style="height:${hPct}%;"></div>
                     </div>
                     <span class="bar-label">${escapeHtml(d.label)}</span>
                   </div>
@@ -2534,14 +2496,11 @@
 
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">Lớp học & Học sinh</h3>
-                <p class="card-subtitle">Chạm để mở Nhật ký hoặc Checklist sách</p>
-              </div>
+              <h3 class="card-title">RIO • BỐI • SURI</h3>
             </div>
             <div class="chevron-list">
               ${students.map((s) => {
-                const meta = STUDENT_META[s.title] || { grade: 'Học sinh', tone: 'tone-lavender' };
+                const meta = STUDENT_META[s.title] || { tone: 'tone-lavender' };
                 const latest = s.logs[s.logs.length - 1];
                 const revCount = s.mathChecklist.filter((x) => x.review).length + s.engChecklist.filter((x) => x.review).length;
                 return `
@@ -2549,12 +2508,12 @@
                     <div class="chevron-left">
                       <div class="mini-avatar ${meta.tone}">${escapeHtml(s.title.slice(0, 2))}</div>
                       <div class="chevron-meta">
-                        <strong>${escapeHtml(s.title)} • ${escapeHtml(meta.grade)}</strong>
-                        <span>${latest ? `Gần nhất: ${latest.date} (Buổi ${latest.session || '?'})` : 'Chưa có buổi học'}</span>
+                        <strong>${escapeHtml(s.title)}</strong>
+                        <span class="tabular">${latest ? escapeHtml(latest.date) : '—'}</span>
                       </div>
                     </div>
                     <div class="chevron-right">
-                      <span class="badge ${revCount > 0 ? 'badge-review' : 'badge-known'} tabular">${revCount > 0 ? `${revCount} cần ôn` : `${s.overallPct}%`}</span>
+                      <span class="badge ${revCount > 0 ? 'badge-review' : 'badge-known'} tabular">${revCount > 0 ? `${revCount} Cần ôn` : `${s.overallPct}%`}</span>
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
                     </div>
                   </button>
@@ -2575,20 +2534,15 @@
           btn.addEventListener('click', () => switchTab(btn.getAttribute('data-open-student')));
         });
 
-        // Bottom live summary cards per student pulling % progress + all `Cần ôn` items
         const q = searchQuery.trim().toLowerCase();
         document.getElementById('bottomSection').innerHTML = `
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">Tổng kết tiến độ Checklist & Bài cần ôn (Live)</h3>
-                <p class="card-subtitle">Tự động cập nhật % Toán / Tiếng Anh và danh sách Bài X - Tên bài / Unit X - Tên bài cần ôn</p>
-              </div>
-              <button type="button" class="btn-soft" id="btnHomeQuickChecklist">+ Thêm bài Checklist</button>
+              <h3 class="card-title">Cần ôn</h3>
+              <button type="button" class="btn-soft" id="btnHomeQuickChecklist" aria-label="Add">+</button>
             </div>
             <div class="student-home-grid">
               ${students.map((s) => {
-                const meta = STUDENT_META[s.title] || { grade: 'Học sinh', tone: 'tone-sky' };
                 const mathRev = s.mathChecklist.filter((x) => x.review && (!q || formatChecklistLabel(x).toLowerCase().includes(q)));
                 const engRev = s.engChecklist.filter((x) => x.review && (!q || formatChecklistLabel(x).toLowerCase().includes(q)));
                 const dashOffset = Math.round(113 - (113 * s.overallPct) / 100);
@@ -2596,24 +2550,19 @@
                 return `
                   <div class="student-summary-card">
                     <div class="ring-row">
-                      <div>
-                        <strong style="font-size:1rem;font-weight:800;">${escapeHtml(s.title)} <span style="color:var(--ink-muted);font-weight:600;font-size:0.82rem;">• ${escapeHtml(meta.grade)}</span></strong>
-                        <div style="font-size:0.76rem;color:var(--ink-secondary);margin-top:2px;">
-                          ${s.hasChecklistItems ? `Đã biết ${s.mathKnown + s.engKnown}/${s.mathTotal + s.engTotal} bài` : `${s.logs.length} buổi nhật ký đã ghi`}
-                        </div>
-                      </div>
+                      <button type="button" style="font-family:var(--font-heading);font-size:1.05rem;font-weight:700;padding:0;" data-goto-chk="${escapeHtml(s.title)}">${escapeHtml(s.title)}</button>
                       <div style="position:relative;width:48px;height:48px;display:grid;place-items:center;">
                         <svg class="ring-svg" viewBox="0 0 44 44">
                           <circle cx="22" cy="22" r="18" fill="none" stroke="#F3E8EE" stroke-width="4.5"/>
                           <circle cx="22" cy="22" r="18" fill="none" stroke="#67C3EC" stroke-width="4.5" stroke-dasharray="113" stroke-dashoffset="${dashOffset}" stroke-linecap="round"/>
                         </svg>
-                        <span class="tabular" style="position:absolute;font-size:0.72rem;font-weight:800;">${s.overallPct}%</span>
+                        <span class="tabular" style="position:absolute;font-size:0.72rem;font-weight:700;">${s.overallPct}%</span>
                       </div>
                     </div>
 
                     <div class="subj-meter">
                       <div class="subj-meter-top">
-                        <span>📚 Môn Toán (${s.mathKnown}/${s.mathTotal})</span>
+                        <span>Toán</span>
                         <span class="tabular">${s.mathPct}%</span>
                       </div>
                       <div class="progress-track">
@@ -2623,7 +2572,7 @@
 
                     <div class="subj-meter">
                       <div class="subj-meter-top">
-                        <span>🌍 Tiếng Anh (${s.engKnown}/${s.engTotal})</span>
+                        <span>TA</span>
                         <span class="tabular">${s.engPct}%</span>
                       </div>
                       <div class="progress-track">
@@ -2632,12 +2581,8 @@
                     </div>
 
                     <div class="review-chips">
-                      <div style="display:flex;justify-content:space-between;align-items:center;">
-                        <span style="font-size:0.75rem;font-weight:800;color:var(--ink-secondary);">Danh sách Cần ôn</span>
-                        <button type="button" style="font-size:0.75rem;font-weight:800;color:var(--pastel-sky-ink);" data-goto-chk="${escapeHtml(s.title)}">Mở Checklist →</button>
-                      </div>
                       ${(mathRev.length === 0 && engRev.length === 0)
-                        ? `<div style="font-size:0.77rem;color:var(--ink-muted);padding:4px 0;">✓ Không có bài cần ôn</div>`
+                        ? `<div><span class="badge badge-known">Đã biết ✓</span></div>`
                         : [...mathRev.map((m) => `
                             <button type="button" class="review-chip-item" data-goto-chk="${escapeHtml(s.title)}">
                               <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(formatChecklistLabel(m))}</span>
@@ -2647,7 +2592,7 @@
                           ...engRev.map((e) => `
                             <button type="button" class="review-chip-item" data-goto-chk="${escapeHtml(s.title)}">
                               <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(formatChecklistLabel(e))}</span>
-                              <span class="badge badge-learning">Anh</span>
+                              <span class="badge badge-learning">TA</span>
                             </button>
                           `)].join('')}
                     </div>
@@ -2673,13 +2618,10 @@
       // ================= VIEW 2: STUDENT TABS (RIO, BỐI, SURI) =================
       function renderStudentView(tabObj) {
         const parsed = parseStudentData(tabObj);
-        const meta = STUDENT_META[tabObj.title] || { grade: 'Học sinh', tone: 'tone-sky', subjects: 'Toán • Tiếng Anh' };
-        document.getElementById('pageTitle').textContent = `Hồ sơ học tập — ${tabObj.title}`;
-        document.getElementById('pageSubtitle').textContent = `${meta.grade} • ${meta.subjects}`;
+        document.getElementById('pageTitle').textContent = tabObj.title;
 
         const mathRevCnt = parsed.mathChecklist.filter((x) => x.review).length;
         const engRevCnt = parsed.engChecklist.filter((x) => x.review).length;
-        const latestLog = parsed.logs[parsed.logs.length - 1];
 
         document.getElementById('kpiSection').innerHTML = `
           <div class="kpi-card">
@@ -2688,8 +2630,7 @@
             </div>
             <div class="kpi-body">
               <div class="kpi-value tabular">${parsed.mathPct}%</div>
-              <div class="kpi-title">Checklist Toán (${parsed.mathKnown}/${parsed.mathTotal})</div>
-              <div class="kpi-sub">${mathRevCnt > 0 ? `${mathRevCnt} bài đánh dấu Cần ôn` : 'Chưa có bài Toán cần ôn'}</div>
+              <div class="kpi-title">Toán</div>
             </div>
           </div>
           <div class="kpi-card">
@@ -2698,8 +2639,7 @@
             </div>
             <div class="kpi-body">
               <div class="kpi-value tabular">${parsed.engPct}%</div>
-              <div class="kpi-title">Checklist Tiếng Anh (${parsed.engKnown}/${parsed.engTotal})</div>
-              <div class="kpi-sub">${engRevCnt > 0 ? `${engRevCnt} Unit đánh dấu Cần ôn` : 'Chưa có Unit cần ôn'}</div>
+              <div class="kpi-title">TA</div>
             </div>
           </div>
           <div class="kpi-card">
@@ -2707,23 +2647,19 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
             </div>
             <div class="kpi-body">
-              <div class="kpi-value tabular">${parsed.logs.length} buổi</div>
-              <div class="kpi-title">Nhật ký buổi học</div>
-              <div class="kpi-sub">${latestLog ? `Mới nhất: ${latestLog.date} (Buổi ${latestLog.session || '?'})` : 'Nhấn + để thêm buổi đầu tiên'}</div>
+              <div class="kpi-value tabular">${mathRevCnt + engRevCnt}</div>
+              <div class="kpi-title">Cần ôn</div>
             </div>
           </div>
         `;
 
-        // Middle row: Left = Level distribution bar chart, Right = Recent 3 study logs with > chevron
         const goodCnt = parsed.logs.filter((l) => l.mathLevel === 'Tốt' || l.engLevel === 'Tốt').length;
-        const fairCnt = parsed.logs.filter((l) => l.mathLevel === 'Khá' || l.engLevel === 'Khá').length;
         const reteachCnt = parsed.logs.filter((l) => /cần giảng lại/i.test(l.mathLevel + ' ' + l.engLevel)).length;
         const bars = [
-          { label: 'Tốt', val: goodCnt },
-          { label: 'Khá', val: fairCnt },
-          { label: 'Giảng lại', val: reteachCnt },
-          { label: 'Đã biết', val: parsed.mathKnown + parsed.engKnown },
-          { label: 'Cần ôn', val: mathRevCnt + engRevCnt }
+          { label: 'Đã biết', val: parsed.mathKnown + parsed.engKnown || goodCnt },
+          { label: 'Cần ôn', val: mathRevCnt + engRevCnt || reteachCnt },
+          { label: 'Toán', val: parsed.mathPct },
+          { label: 'TA', val: parsed.engPct }
         ];
         const maxBar = Math.max(...bars.map((b) => b.val), 1);
 
@@ -2732,11 +2668,8 @@
         document.getElementById('midSection').innerHTML = `
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">Thống kê đánh giá — ${escapeHtml(tabObj.title)}</h3>
-                <p class="card-subtitle">Phân bổ mức độ tiếp thu & trạng thái Checklist</p>
-              </div>
-              <span class="badge badge-upcoming tabular">Tổng ${parsed.logs.length} buổi</span>
+              <h3 class="card-title">${escapeHtml(tabObj.title)}</h3>
+              <span class="badge badge-upcoming tabular">${parsed.overallPct}%</span>
             </div>
             <div class="chart-stage">
               ${bars.map((b, idx) => {
@@ -2744,9 +2677,7 @@
                 return `
                   <div class="bar-col ${idx === 0 ? 'highlighted' : ''}">
                     <div class="bar-track">
-                      <div class="bar-fill" style="height:${h}%;">
-                        <div class="bar-tooltip">${escapeHtml(b.label)}: ${b.val}</div>
-                      </div>
+                      <div class="bar-fill" style="height:${h}%;"></div>
                     </div>
                     <span class="bar-label">${escapeHtml(b.label)}</span>
                   </div>
@@ -2757,30 +2688,26 @@
 
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">Buổi học gần đây</h3>
-                <p class="card-subtitle">Chạm vào buổi học để chỉnh sửa nội dung / BTVN</p>
-              </div>
-              <button type="button" class="btn-soft" id="btnAddLogTop" style="min-height:36px;padding:6px 12px;font-size:0.78rem;">+ Buổi mới</button>
+              <h3 class="card-title">Toán • TA</h3>
+              <button type="button" class="btn-soft" id="btnAddLogTop" style="min-height:36px;padding:6px 12px;" aria-label="Add">+</button>
             </div>
             <div class="chevron-list">
               ${recentLogs.length === 0
-                ? `<div class="empty-box"><p>Chưa có nhật ký học tập.</p></div>`
+                ? `<div class="empty-box" style="padding:14px;"><span class="badge badge-upcoming">—</span></div>`
                 : recentLogs.map((l) => {
-                    const summary = (l.mathTopic || l.engTopic || l.vietTopic || 'Buổi học thường kỳ').replace(/^"|"$/g, '').split('\n')[0];
-                    const lvl = l.mathLevel || l.engLevel || 'Đang học';
-                    const badgeCls = lvl === 'Tốt' ? 'badge-known' : (/giảng lại/i.test(lvl) ? 'badge-review' : 'badge-learning');
+                    const summary = (l.mathTopic || l.engTopic || l.vietTopic || '—').replace(/^"|"$/g, '').split('\n')[0];
+                    const isRev = /giảng lại|cần ôn/i.test(l.mathLevel + ' ' + l.engLevel);
                     return `
                       <button type="button" class="chevron-item" data-edit-log-row="${l.row}">
                         <div class="chevron-left">
-                          <div class="mini-avatar tone-cream tabular">B${escapeHtml(l.session || '?')}</div>
+                          <div class="mini-avatar tone-cream tabular">${escapeHtml(l.session || '•')}</div>
                           <div class="chevron-meta">
-                            <strong>${escapeHtml(l.date)} • ${escapeHtml(summary)}</strong>
-                            <span>BTVN: ${escapeHtml((l.mathHw && l.mathHw !== 'Không' ? l.mathHw : l.engHw) || 'Không')}</span>
+                            <strong>${escapeHtml(summary)}</strong>
+                            <span class="tabular">${escapeHtml(l.date)}</span>
                           </div>
                         </div>
                         <div class="chevron-right">
-                          <span class="badge ${badgeCls}">${escapeHtml(lvl)}</span>
+                          <span class="badge ${isRev ? 'badge-review' : 'badge-known'}">${isRev ? 'Cần ôn' : 'Đã biết'}</span>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
                         </div>
                       </button>
@@ -2799,7 +2726,6 @@
           });
         });
 
-        // Bottom interactive section: Switch between Checklist Sách (Q:AE) and Nhật ký học tập (A:O)
         renderStudentBottomSection(tabObj, parsed);
       }
 
@@ -2824,82 +2750,75 @@
           container.innerHTML = `
             <div class="card">
               <div class="card-header">
-                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                   <div class="seg-bar" role="tablist">
-                    <button type="button" class="tab-pill active" id="subTabChecklist">Checklist Sách (Q:AE)</button>
-                    <button type="button" class="tab-pill" id="subTabLogs">Nhật ký học tập (${parsed.logs.length})</button>
+                    <button type="button" class="tab-pill active" id="subTabChecklist">Toán • TA</button>
+                    <button type="button" class="tab-pill" id="subTabLogs">${parsed.logs.length}</button>
                   </div>
                   <div class="seg-bar">
-                    <button type="button" class="tab-pill ${studentChecklistFilter === 'all' ? 'active-lime' : ''}" data-chk-filter="all">Tất cả</button>
+                    <button type="button" class="tab-pill ${studentChecklistFilter === 'all' ? 'active-lime' : ''}" data-chk-filter="all">%</button>
                     <button type="button" class="tab-pill ${studentChecklistFilter === 'review' ? 'active-lime' : ''}" data-chk-filter="review">Cần ôn</button>
                     <button type="button" class="tab-pill ${studentChecklistFilter === 'known' ? 'active-lime' : ''}" data-chk-filter="known">Đã biết</button>
                   </div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn-soft" id="btnAddMathChk">+ Bài Toán (Q:W)</button>
-                  <button type="button" class="btn-dark" id="btnAddEngChk">+ Unit Anh (Y:AE)</button>
+                  <button type="button" class="btn-soft" id="btnAddMathChk">+ Toán</button>
+                  <button type="button" class="btn-dark" id="btnAddEngChk">+ TA</button>
                 </div>
               </div>
 
               ${(!parsed.hasChecklistItems) ? `
-                <div class="empty-box" style="margin-bottom:16px;">
-                  <p>Bảng Checklist sách (${escapeHtml(tabObj.title)} • cột Q:AE) trên Sheet hiện chưa có tên bài học.</p>
+                <div class="empty-box" style="margin-bottom:16px;padding:14px;">
                   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-                    <button type="button" class="btn-lime" id="btnSeedFromLogs">Trích xuất nhanh bài học từ Nhật ký vào Checklist</button>
-                    <button type="button" class="btn-soft" id="btnEmptyAddFirst">+ Tự nhập bài đầu tiên</button>
+                    <button type="button" class="btn-lime" id="btnSeedFromLogs">↻ Toán • TA</button>
+                    <button type="button" class="btn-soft" id="btnEmptyAddFirst">+</button>
                   </div>
                 </div>
               ` : ''}
 
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;">
-                <!-- MATH CHECKLIST Q:W -->
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <strong style="font-size:0.92rem;">📚 Môn Toán (Cột Q → W)</strong>
-                    <span class="badge badge-review tabular">${parsed.mathKnown}/${parsed.mathTotal} đã biết • ${parsed.mathPct}%</span>
+                    <strong style="font-size:0.92rem;">Toán</strong>
+                    <span class="badge badge-review tabular">${parsed.mathPct}%</span>
                   </div>
                   <div class="table-scroll">
                     <table class="data-table">
                       <thead>
                         <tr>
-                          <th>Bài (Q)</th>
-                          <th>Tên bài học (R)</th>
-                          <th style="text-align:center;">Đã biết?</th>
-                          <th style="text-align:center;">Cần ôn?</th>
-                          <th>Ngày / Ghi chú</th>
+                          <th>Toán</th>
+                          <th style="text-align:center;">Đã biết</th>
+                          <th style="text-align:center;">Cần ôn</th>
                           <th></th>
                         </tr>
                       </thead>
                       <tbody>
                         ${mathRows.length === 0
-                          ? `<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);padding:20px;">Chưa có mục Toán phù hợp bộ lọc.</td></tr>`
+                          ? `<tr><td colspan="4" style="text-align:center;color:var(--ink-muted);padding:16px;">—</td></tr>`
                           : mathRows.map((item) => renderChecklistTr(item)).join('')}
                       </tbody>
                     </table>
                   </div>
                 </div>
 
-                <!-- ENGLISH CHECKLIST Y:AE -->
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <strong style="font-size:0.92rem;">🌍 Tiếng Anh (Cột Y → AE)</strong>
-                    <span class="badge badge-learning tabular">${parsed.engKnown}/${parsed.engTotal} đã biết • ${parsed.engPct}%</span>
+                    <strong style="font-size:0.92rem;">TA</strong>
+                    <span class="badge badge-learning tabular">${parsed.engPct}%</span>
                   </div>
                   <div class="table-scroll">
                     <table class="data-table">
                       <thead>
                         <tr>
-                          <th>Unit (Y)</th>
-                          <th>Tên bài học (Z)</th>
-                          <th style="text-align:center;">Đã biết?</th>
-                          <th style="text-align:center;">Cần ôn?</th>
-                          <th>Ngày / Ghi chú</th>
+                          <th>TA</th>
+                          <th style="text-align:center;">Đã biết</th>
+                          <th style="text-align:center;">Cần ôn</th>
                           <th></th>
                         </tr>
                       </thead>
                       <tbody>
                         ${engRows.length === 0
-                          ? `<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);padding:20px;">Chưa có Unit Tiếng Anh phù hợp bộ lọc.</td></tr>`
+                          ? `<tr><td colspan="4" style="text-align:center;color:var(--ink-muted);padding:16px;">—</td></tr>`
                           : engRows.map((item) => renderChecklistTr(item)).join('')}
                       </tbody>
                     </table>
@@ -2937,7 +2856,6 @@
           return;
         }
 
-        // STUDY LOGS SUBVIEW (A4:O...)
         const filteredLogs = [...parsed.logs].reverse().filter((l) => {
           if (!q) return true;
           const hay = `${l.date} ${l.mathTopic} ${l.mathNote} ${l.engTopic} ${l.engNote} ${l.vietTopic} ${l.mathHw} ${l.engHw}`.toLowerCase();
@@ -2948,52 +2866,44 @@
           <div class="card">
             <div class="card-header">
               <div class="seg-bar" role="tablist">
-                <button type="button" class="tab-pill" id="subTabChecklist2">Checklist Sách (Q:AE)</button>
-                <button type="button" class="tab-pill active" id="subTabLogs2">Nhật ký học tập (${parsed.logs.length})</button>
+                <button type="button" class="tab-pill" id="subTabChecklist2">Toán • TA</button>
+                <button type="button" class="tab-pill active" id="subTabLogs2">${parsed.logs.length}</button>
               </div>
-              <button type="button" class="btn-lime" id="btnAddStudyLog">+ Ghi nhật ký buổi mới</button>
+              <button type="button" class="btn-lime" id="btnAddStudyLog" aria-label="Add">+</button>
             </div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Ngày / Buổi</th>
-                    <th>📚 Toán & Đánh giá</th>
-                    <th>🌍 Tiếng Anh & Đánh giá</th>
-                    <th>BTVN</th>
-                    <th>Sửa</th>
+                    <th></th>
+                    <th>Toán</th>
+                    <th>TA</th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
                   ${filteredLogs.length === 0
-                    ? `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--ink-muted);">Không tìm thấy dòng nhật ký nào.</td></tr>`
+                    ? `<tr><td colspan="4" style="text-align:center;padding:18px;color:var(--ink-muted);">—</td></tr>`
                     : filteredLogs.map((l) => {
-                        const mLvl = l.mathLevel ? `<span class="badge ${l.mathLevel === 'Tốt' ? 'badge-known' : (/giảng lại/i.test(l.mathLevel) ? 'badge-review' : 'badge-learning')}">${escapeHtml(l.mathLevel)}</span>` : '';
-                        const eLvl = l.engLevel ? `<span class="badge ${l.engLevel === 'Tốt' ? 'badge-known' : (/giảng lại/i.test(l.engLevel) ? 'badge-review' : 'badge-learning')}">${escapeHtml(l.engLevel)}</span>` : '';
+                        const mBadge = l.mathLevel ? `<span class="badge ${/giảng lại/i.test(l.mathLevel) ? 'badge-review' : 'badge-known'}">${/giảng lại/i.test(l.mathLevel) ? 'Cần ôn' : 'Đã biết'}</span>` : '';
+                        const eBadge = l.engLevel ? `<span class="badge ${/giảng lại/i.test(l.engLevel) ? 'badge-review' : 'badge-known'}">${/giảng lại/i.test(l.engLevel) ? 'Cần ôn' : 'Đã biết'}</span>` : '';
                         return `
                           <tr>
                             <td class="tabular" style="white-space:nowrap;">
                               <strong>${escapeHtml(l.date || '—')}</strong>
-                              <div style="font-size:0.74rem;color:var(--ink-muted);">${escapeHtml(l.weekday || '')} • Buổi ${escapeHtml(l.session || '?')}</div>
                             </td>
                             <td class="cell-multiline">
-                              ${l.mathTopic ? `<div><strong>${escapeHtml(l.mathTopic)}</strong></div>` : ''}
-                              ${l.mathNote ? `<div style="color:var(--ink-secondary);font-size:0.79rem;margin-top:3px;">${escapeHtml(l.mathNote)}</div>` : ''}
-                              ${l.vietTopic ? `<div style="margin-top:4px;font-size:0.76rem;color:var(--pastel-lavender-ink);">📝 TV: ${escapeHtml(l.vietTopic)}</div>` : ''}
-                              <div style="margin-top:5px;">${mLvl}</div>
+                              ${l.mathTopic ? `<div><strong>${escapeHtml(l.mathTopic)}</strong></div>` : '—'}
+                              ${mBadge ? `<div style="margin-top:4px;">${mBadge}</div>` : ''}
                             </td>
                             <td class="cell-multiline">
-                              ${l.engTopic ? `<div><strong>${escapeHtml(l.engTopic.replace(/^"|"$/g, ''))}</strong></div>` : ''}
-                              ${l.engNote ? `<div style="color:var(--ink-secondary);font-size:0.79rem;margin-top:3px;">${renderRichCell(l.engNote)}</div>` : ''}
-                              <div style="margin-top:5px;">${eLvl}</div>
-                            </td>
-                            <td class="cell-multiline" style="max-width:200px;">
-                              ${l.mathHw && l.mathHw !== 'Không' ? `<div>Toán: ${renderRichCell(l.mathHw)}</div>` : ''}
-                              ${l.engHw && l.engHw !== 'Không' ? `<div>Anh: ${renderRichCell(l.engHw)}</div>` : ''}
-                              ${(!l.mathHw || l.mathHw === 'Không') && (!l.engHw || l.engHw === 'Không') ? '<span style="color:var(--ink-muted)">Không</span>' : ''}
+                              ${l.engTopic ? `<div><strong>${escapeHtml(l.engTopic.replace(/^"|"$/g, ''))}</strong></div>` : '—'}
+                              ${eBadge ? `<div style="margin-top:4px;">${eBadge}</div>` : ''}
                             </td>
                             <td>
-                              <button type="button" class="btn-soft" style="min-height:38px;padding:6px 12px;" data-log-edit="${l.row}">Sửa</button>
+                              <button type="button" class="btn-soft" style="min-height:36px;padding:6px 10px;" data-log-edit="${l.row}" aria-label="Edit">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                              </button>
                             </td>
                           </tr>
                         `;
@@ -3023,18 +2933,20 @@
       function renderChecklistTr(item) {
         const statusBadge = item.known
           ? `<span class="badge badge-known">Đã biết</span>`
-          : (item.review ? `<span class="badge badge-review">Cần ôn</span>` : `<span class="badge badge-upcoming">Sắp tới</span>`);
+          : (item.review ? `<span class="badge badge-review">Cần ôn</span>` : '');
 
         const dateLine = item.known && item.learnedDate
-          ? `Học: ${item.learnedDate}`
-          : (item.review && item.reviewDate ? `Ôn: ${item.reviewDate}` : (item.learnedDate || item.reviewDate || ''));
+          ? item.learnedDate
+          : (item.review && item.reviewDate ? item.reviewDate : (item.learnedDate || item.reviewDate || ''));
 
         return `
           <tr>
-            <td class="tabular" style="font-weight:700;white-space:nowrap;">${escapeHtml(item.unit || '—')}</td>
             <td>
-              <div style="font-weight:700;">${escapeHtml(item.title || '—')}</div>
-              <div style="margin-top:4px;">${statusBadge}</div>
+              <div style="font-weight:700;">${escapeHtml(formatChecklistLabel(item))}</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                ${statusBadge}
+                ${dateLine ? `<span class="tabular" style="font-size:0.74rem;color:var(--ink-muted);">${escapeHtml(dateLine)}</span>` : ''}
+              </div>
             </td>
             <td style="text-align:center;">
               <label class="chk-wrap" aria-label="Đã biết">
@@ -3052,12 +2964,10 @@
                 </span>
               </label>
             </td>
-            <td style="font-size:0.77rem;color:var(--ink-secondary);">
-              ${dateLine ? `<div class="tabular" style="font-weight:700;">${escapeHtml(dateLine)}</div>` : ''}
-              ${item.note ? `<div>${escapeHtml(item.note)}</div>` : ''}
-            </td>
             <td>
-              <button type="button" class="btn-soft" style="min-height:36px;padding:4px 10px;font-size:0.76rem;" data-chk-edit="${item.subject}:${item.row}">Sửa</button>
+              <button type="button" class="btn-soft" style="min-height:36px;padding:4px 9px;" data-chk-edit="${item.subject}:${item.row}" aria-label="Edit">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
             </td>
           </tr>
         `;
@@ -3197,7 +3107,6 @@
       function renderSpecializedOrGenericTab(tabObj) {
         const title = tabObj.title;
         document.getElementById('pageTitle').textContent = title;
-        document.getElementById('pageSubtitle').textContent = `Dữ liệu đồng bộ hai chiều với trang tính "${title}"`;
 
         if (title === 'ĐIỂM DANH') return renderAttendanceView(tabObj);
         if (title === 'TỪ VỰNG') return renderVocabView(tabObj);
@@ -3226,24 +3135,21 @@
             <div class="kpi-icon tone-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
             <div class="kpi-body">
               <div class="kpi-value tabular">${escapeHtml(totalFee)}</div>
-              <div class="kpi-title">Tổng học phí đã nhận</div>
-              <div class="kpi-sub">Theo dõi trực tiếp trên sheet ĐIỂM DANH</div>
+              <div class="kpi-title">ĐIỂM DANH</div>
             </div>
           </div>
           <div class="kpi-card">
             <div class="kpi-icon tone-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
             <div class="kpi-body">
-              <div class="kpi-value tabular">Suri: ${suriCnt} • Rio: ${rioCnt}</div>
-              <div class="kpi-title">Chu kỳ hiện tại: ${(rioCnt % 8) || 8}/8 buổi</div>
-              <div class="kpi-sub">Gộp học phí Suri & Rio (2.000.000 ₫ / 8 buổi)</div>
+              <div class="kpi-value tabular">${(rioCnt % 8) || 8}/8</div>
+              <div class="kpi-title">SURI (${suriCnt}) • RIO (${rioCnt})</div>
             </div>
           </div>
           <div class="kpi-card">
             <div class="kpi-icon tone-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></div>
             <div class="kpi-body">
-              <div class="kpi-value tabular">Bối: ${boiCnt} buổi</div>
-              <div class="kpi-title">Chu kỳ hiện tại: ${(boiCnt % 8) || 8}/8 buổi</div>
-              <div class="kpi-sub">Mức thu: 1.200.000 ₫ / 8 buổi</div>
+              <div class="kpi-value tabular">${(boiCnt % 8) || 8}/8</div>
+              <div class="kpi-title">BỐI (${boiCnt})</div>
             </div>
           </div>
         `;
@@ -3256,33 +3162,30 @@
         document.getElementById('bottomSection').innerHTML = `
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">Bảng điểm danh & Học phí</h3>
-                <p class="card-subtitle">Chạm vào dòng bất kỳ để cập nhật ngày học hoặc đánh dấu Đã nhận học phí</p>
-              </div>
-              <button type="button" class="btn-lime" id="btnAddAttendance">+ Điểm danh buổi mới</button>
+              <h3 class="card-title">ĐIỂM DANH</h3>
+              <button type="button" class="btn-lime" id="btnAddAttendance" aria-label="Add">+</button>
             </div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Suri (Buổi / Ngày)</th>
-                    <th>Rio (Buổi / Ngày)</th>
-                    <th>Học phí Suri+Rio</th>
-                    <th>Bối (Buổi / Ngày)</th>
-                    <th>Học phí Bối</th>
-                    <th>Sửa</th>
+                    <th>SURI</th>
+                    <th>RIO</th>
+                    <th></th>
+                    <th>BỐI</th>
+                    <th></th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
                   ${filtered.map(({ row, r }) => `
                     <tr>
-                      <td class="tabular">${r[2] ? `<strong>B${escapeHtml(r[0])}</strong> • ${escapeHtml(r[2])} <small style="color:var(--ink-muted)">(${escapeHtml(r[1])})</small>` : '—'}</td>
-                      <td class="tabular">${r[4] ? `<strong>B${escapeHtml(r[3])}</strong> • ${escapeHtml(r[4])}` : '—'}</td>
-                      <td class="tabular">${r[5] ? `<span class="badge badge-known">${escapeHtml(r[5])} ${escapeHtml(r[6] || '')}</span>` : '—'}</td>
-                      <td class="tabular">${r[9] ? `<strong>B${escapeHtml(r[7])}</strong> • ${escapeHtml(r[9])} <small style="color:var(--ink-muted)">(${escapeHtml(r[8])})</small>` : '—'}</td>
-                      <td class="tabular">${r[10] ? `<span class="badge badge-learning">${escapeHtml(r[10])} ${escapeHtml(r[11] || '')}</span>` : '—'}</td>
-                      <td><button type="button" class="btn-soft" style="min-height:36px;padding:4px 10px;" data-att-row="${row}">Sửa</button></td>
+                      <td class="tabular">${r[2] ? `<strong>${escapeHtml(r[0])}</strong> • ${escapeHtml(r[2])}` : '—'}</td>
+                      <td class="tabular">${r[4] ? `<strong>${escapeHtml(r[3])}</strong> • ${escapeHtml(r[4])}` : '—'}</td>
+                      <td class="tabular">${r[5] ? `<span class="badge badge-known">${escapeHtml(r[6] || r[5])}</span>` : '—'}</td>
+                      <td class="tabular">${r[9] ? `<strong>${escapeHtml(r[7])}</strong> • ${escapeHtml(r[9])}` : '—'}</td>
+                      <td class="tabular">${r[10] ? `<span class="badge badge-learning">${escapeHtml(r[11] || r[10])}</span>` : '—'}</td>
+                      <td><button type="button" class="btn-soft" style="min-height:36px;padding:4px 9px;" data-att-row="${row}" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -3291,25 +3194,16 @@
           </div>
         `;
 
-        document.getElementById('btnAddAttendance').addEventListener('click', () => openGenericRowModal(tabObj, null, [
-          { col: 1, label: 'Suri - Buổi số' }, { col: 3, label: 'Suri - Ngày (DD/MM/YY)', val: formatDateShort(new Date()) },
-          { col: 4, label: 'Rio - Buổi số' }, { col: 5, label: 'Rio - Ngày (DD/MM/YY)', val: formatDateShort(new Date()) },
-          { col: 6, label: 'TT Học phí Suri+Rio (VD: Đã nhận)' }, { col: 7, label: 'Số tiền Suri+Rio' },
-          { col: 8, label: 'Bối - Buổi số' }, { col: 10, label: 'Bối - Ngày (DD/MM/YY)', val: formatDateShort(new Date()) },
-          { col: 11, label: 'TT Học phí Bối' }, { col: 12, label: 'Số tiền Bối' }
-        ], 4));
-
+        const attFields = [
+          { col: 1, label: 'SURI #' }, { col: 3, label: 'SURI', val: formatDateShort(new Date()) },
+          { col: 4, label: 'RIO #' }, { col: 5, label: 'RIO', val: formatDateShort(new Date()) },
+          { col: 6, label: 'SURI+RIO' }, { col: 7, label: '₫' },
+          { col: 8, label: 'BỐI #' }, { col: 10, label: 'BỐI', val: formatDateShort(new Date()) },
+          { col: 11, label: 'BỐI ✓' }, { col: 12, label: '₫' }
+        ];
+        document.getElementById('btnAddAttendance').addEventListener('click', () => openGenericRowModal(tabObj, null, attFields, 4));
         document.querySelectorAll('[data-att-row]').forEach((b) => {
-          b.addEventListener('click', () => {
-            const rowNum = Number(b.getAttribute('data-att-row'));
-            openGenericRowModal(tabObj, rowNum, [
-              { col: 1, label: 'Suri - Buổi số' }, { col: 3, label: 'Suri - Ngày' },
-              { col: 4, label: 'Rio - Buổi số' }, { col: 5, label: 'Rio - Ngày' },
-              { col: 6, label: 'TT Học phí Suri+Rio' }, { col: 7, label: 'Số tiền Suri+Rio' },
-              { col: 8, label: 'Bối - Buổi số' }, { col: 10, label: 'Bối - Ngày' },
-              { col: 11, label: 'TT Học phí Bối' }, { col: 12, label: 'Số tiền Bối' }
-            ], 4);
-          });
+          b.addEventListener('click', () => openGenericRowModal(tabObj, Number(b.getAttribute('data-att-row')), attFields, 4));
         });
       }
 
@@ -3327,9 +3221,8 @@
           <div class="kpi-card">
             <div class="kpi-icon tone-lavender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
             <div class="kpi-body">
-              <div class="kpi-value tabular">${items.length} mục</div>
-              <div class="kpi-title">Kho Từ vựng & Mẫu câu</div>
-              <div class="kpi-sub">Lớp 2, Lớp 4 & Lớp 5 (Global Success)</div>
+              <div class="kpi-value tabular">${items.length}</div>
+              <div class="kpi-title">TA</div>
             </div>
           </div>
         `;
@@ -3338,22 +3231,18 @@
         document.getElementById('bottomSection').innerHTML = `
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">Danh sách Từ vựng & Mẫu câu</h3>
-                <p class="card-subtitle">Hỗ trợ tra nhanh từ điển Oxford & thêm từ mới đồng bộ lên Sheet</p>
-              </div>
-              <button type="button" class="btn-lime" id="btnAddVocab">+ Thêm từ vựng</button>
+              <h3 class="card-title">TỪ VỰNG</h3>
+              <button type="button" class="btn-lime" id="btnAddVocab" aria-label="Add">+</button>
             </div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Từ vựng / Mẫu câu</th>
-                    <th>Nghĩa tiếng Việt</th>
-                    <th>Ví dụ ngữ cảnh</th>
-                    <th>Unit / Ghi chú</th>
-                    <th>Từ điển</th>
+                    <th>TA</th>
+                    <th></th>
+                    <th>Unit</th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -3362,15 +3251,14 @@
                       <td class="tabular">${escapeHtml(r[0] || row - 2)}</td>
                       <td>
                         <strong>${escapeHtml(r[1] || '')}</strong>
-                        ${r[3] ? `<div style="font-size:0.75rem;color:var(--ink-muted);">${escapeHtml(r[3])}</div>` : ''}
+                        ${r[3] ? `<div style="font-size:0.74rem;color:var(--ink-muted);">${escapeHtml(r[3])}</div>` : ''}
                       </td>
                       <td>${escapeHtml(r[4] || '—')}</td>
-                      <td class="cell-multiline">${escapeHtml(r[6] || '—')}</td>
                       <td>${r[7] ? `<span class="badge badge-lavender">${escapeHtml(r[7])}</span>` : '—'}</td>
                       <td>
                         <div style="display:flex;gap:6px;align-items:center;">
                           ${r[9] ? renderRichCell(r[9]) : ''}
-                          <button type="button" class="btn-soft" style="min-height:34px;padding:4px 9px;font-size:0.75rem;" data-vocab-edit="${row}">Sửa</button>
+                          <button type="button" class="btn-soft" style="min-height:34px;padding:4px 9px;" data-vocab-edit="${row}" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
                         </div>
                       </td>
                     </tr>
@@ -3382,11 +3270,11 @@
         `;
 
         const vocabFields = [
-          { col: 2, label: 'Keywords & Phrases (Từ / Mẫu câu)' },
-          { col: 4, label: 'IPA (Phiên âm)' },
-          { col: 5, label: 'Nghĩa tiếng Việt' },
-          { col: 7, label: 'Ví dụ ngữ cảnh (Contextual Example)' },
-          { col: 8, label: 'Unit / Ghi chú (VD: Unit 2)' }
+          { col: 2, label: 'TA' },
+          { col: 4, label: 'IPA' },
+          { col: 5, label: 'VN' },
+          { col: 7, label: 'Ex' },
+          { col: 8, label: 'Unit' }
         ];
         document.getElementById('btnAddVocab').addEventListener('click', () => openGenericRowModal(tabObj, null, vocabFields, 3));
         document.querySelectorAll('[data-vocab-edit]').forEach((b) => {
@@ -3397,9 +3285,9 @@
       function renderResourcesView(tabObj) {
         const rows = tabObj.rows || [];
         const groups = [
-          { grade: 'Lớp 2 (Rio)', startCol: 0, tone: 'badge-learning' },
-          { grade: 'Lớp 4 (Bối)', startCol: 6, tone: 'badge-known' },
-          { grade: 'Lớp 5 (Suri)', startCol: 12, tone: 'badge-review' }
+          { grade: 'RIO', startCol: 0, tone: 'badge-learning' },
+          { grade: 'BỐI', startCol: 6, tone: 'badge-known' },
+          { grade: 'SURI', startCol: 12, tone: 'badge-review' }
         ];
         const items = [];
         for (let i = 2; i < rows.length; i++) {
@@ -3410,7 +3298,7 @@
             const url = String(r[g.startCol + 3] || '').trim();
             const note = String(r[g.startCol + 4] || '').trim();
             if (name || url || note) {
-              items.push({ row: i + 1, startCol1: g.startCol + 1, grade: g.grade, tone: g.tone, name: name || cat || 'Tài liệu học tập', cat, url, note });
+              items.push({ row: i + 1, startCol1: g.startCol + 1, grade: g.grade, tone: g.tone, name: name || cat || '—', cat, url, note });
             }
           }
         }
@@ -3420,27 +3308,23 @@
         document.getElementById('bottomSection').innerHTML = `
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">Kho Tài Liệu SGK & Đề Ôn Tập</h3>
-                <p class="card-subtitle">Tổng hợp tài liệu Lớp 2, Lớp 4, Lớp 5 từ Google Sheet</p>
-              </div>
-              <button type="button" class="btn-lime" id="btnAddRes">+ Thêm tài liệu Lớp 5</button>
+              <h3 class="card-title">KHO TÀI LIỆU</h3>
+              <button type="button" class="btn-lime" id="btnAddRes" aria-label="Add">+</button>
             </div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
-                  <tr><th>Khối lớp</th><th>Tên tài liệu</th><th>Môn</th><th>Liên kết</th><th>Ghi chú</th></tr>
+                  <tr><th></th><th></th><th>Toán • TA</th><th></th></tr>
                 </thead>
                 <tbody>
                   ${items.length === 0
-                    ? `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--ink-muted);">Chưa có tài liệu.</td></tr>`
+                    ? `<tr><td colspan="4" style="text-align:center;padding:18px;color:var(--ink-muted);">—</td></tr>`
                     : items.map((it) => `
                         <tr>
                           <td><span class="badge ${it.tone}">${escapeHtml(it.grade)}</span></td>
                           <td><strong>${escapeHtml(it.name)}</strong></td>
                           <td>${escapeHtml(it.cat || '—')}</td>
                           <td>${it.url ? renderRichCell(it.url) : '—'}</td>
-                          <td>${escapeHtml(it.note || '—')}</td>
                         </tr>
                       `).join('')}
                 </tbody>
@@ -3451,10 +3335,9 @@
 
         document.getElementById('btnAddRes').addEventListener('click', () => {
           openGenericRowModal(tabObj, null, [
-            { col: 14, label: 'Tên tài liệu' },
-            { col: 15, label: 'Phân loại (TOÁN / TIẾNG ANH)' },
-            { col: 16, label: 'URL liên kết' },
-            { col: 17, label: 'Ghi chú' }
+            { col: 14, label: 'SURI' },
+            { col: 15, label: 'Toán / TA' },
+            { col: 16, label: 'URL' }
           ], 3);
         });
       }
@@ -3469,35 +3352,32 @@
           const nonEmpty = (rows[i] || []).filter((x) => String(x ?? '').trim() !== '').length;
           if (nonEmpty >= 2) { headerIdx = i; break; }
         }
-        const headers = (rows[headerIdx] || ['Cột A', 'Cột B', 'Cột C', 'Cột D']);
-        const colCount = Math.max(4, Math.min(10, headers.length || 4));
+        const headers = (rows[headerIdx] || ['A', 'B', 'C', 'D']);
+        const colCount = Math.max(4, Math.min(8, headers.length || 4));
         const bodyRows = rows.slice(headerIdx + 1).map((r, idx) => ({ row: headerIdx + 2 + idx, r }))
           .filter(({ r }) => r.some((x) => String(x ?? '').trim() !== ''));
 
         document.getElementById('bottomSection').innerHTML = `
           <div class="card">
             <div class="card-header">
-              <div>
-                <h3 class="card-title">${escapeHtml(tabObj.title)}</h3>
-                <p class="card-subtitle">Chỉnh sửa hoặc thêm dòng mới đồng bộ hai chiều với Google Sheet</p>
-              </div>
-              <button type="button" class="btn-lime" id="btnAddGenRow">+ Thêm dòng mới</button>
+              <h3 class="card-title">${escapeHtml(tabObj.title)}</h3>
+              <button type="button" class="btn-lime" id="btnAddGenRow" aria-label="Add">+</button>
             </div>
             ${bodyRows.length === 0
-              ? `<div class="empty-box"><p>Trang tính "${escapeHtml(tabObj.title)}" hiện đang trống.</p><button type="button" class="btn-dark" id="btnAddGenEmpty">+ Tạo ghi chú đầu tiên</button></div>`
+              ? `<div class="empty-box" style="padding:16px;"><button type="button" class="btn-dark" id="btnAddGenEmpty">+</button></div>`
               : `<div class="table-scroll">
                   <table class="data-table">
                     <thead>
                       <tr>
-                        ${Array.from({ length: colCount }, (_, c) => `<th>${escapeHtml(headers[c] || 'Cột ' + String.fromCharCode(65 + c))}</th>`).join('')}
-                        <th>Sửa</th>
+                        ${Array.from({ length: colCount }, (_, c) => `<th>${escapeHtml(headers[c] || String.fromCharCode(65 + c))}</th>`).join('')}
+                        <th></th>
                       </tr>
                     </thead>
                     <tbody>
                       ${bodyRows.map(({ row, r }) => `
                         <tr>
                           ${Array.from({ length: colCount }, (_, c) => `<td class="cell-multiline">${renderRichCell(r[c])}</td>`).join('')}
-                          <td><button type="button" class="btn-soft" style="min-height:36px;padding:4px 10px;" data-gen-edit="${row}">Sửa</button></td>
+                          <td><button type="button" class="btn-soft" style="min-height:36px;padding:4px 9px;" data-gen-edit="${row}" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></td>
                         </tr>
                       `).join('')}
                     </tbody>
@@ -3508,7 +3388,7 @@
 
         const fields = Array.from({ length: Math.min(colCount, 6) }, (_, c) => ({
           col: c + 1,
-          label: String(headers[c] || `Cột ${String.fromCharCode(65 + c)}`)
+          label: String(headers[c] || String.fromCharCode(65 + c))
         }));
 
         const openAdd = () => openGenericRowModal(tabObj, null, fields, headerIdx + 2);
@@ -3553,81 +3433,68 @@
         const d = logObj || {
           date: formatDateShort(new Date()),
           session: nextSession,
-          mathTopic: '', mathNote: '', mathLevel: 'Tốt', mathHw: 'Không',
+          mathTopic: '', mathNote: '', mathLevel: 'Tốt', mathHw: '',
           vietTopic: '', vietNote: '', vietLevel: '', vietHw: '',
-          engTopic: '', engNote: '', engLevel: 'Tốt', engHw: 'Không'
+          engTopic: '', engNote: '', engLevel: 'Tốt', engHw: ''
         };
 
         openModal(`
-          <div class="card-header" style="margin-bottom:14px;">
-            <div>
-              <h3 class="card-title" id="modalTitle">${logObj ? `Chỉnh sửa Nhật ký (Dòng #${logObj.row})` : 'Ghi Nhật ký buổi học mới'}</h3>
-              <p class="card-subtitle">Bảo toàn tự động cột Thứ (công thức cột A) trên Google Sheet</p>
-            </div>
+          <div class="card-header" style="margin-bottom:12px;">
+            <h3 class="card-title" id="modalTitle">${escapeHtml(chosenStudent)}</h3>
           </div>
           <form id="studyLogForm" class="form-grid">
             <div class="form-field">
-              <label for="fStudent">Học sinh</label>
+              <label for="fStudent">RIO • BỐI • SURI</label>
               <select id="fStudent" ${logObj ? 'disabled' : ''}>
                 ${studentTabs.map((s) => `<option value="${escapeHtml(s.title)}" ${s.title === chosenStudent ? 'selected' : ''}>${escapeHtml(s.title)}</option>`).join('')}
               </select>
             </div>
             <div class="form-field" style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:8px;">
               <div>
-                <label for="fDate">Ngày học</label>
-                <input id="fDate" type="text" value="${escapeHtml(d.date)}" placeholder="DD/MM/YY" required />
+                <label for="fDate">DD/MM/YY</label>
+                <input id="fDate" type="text" value="${escapeHtml(d.date)}" required />
               </div>
               <div>
-                <label for="fSession">Buổi</label>
+                <label for="fSession">#</label>
                 <input id="fSession" type="text" inputmode="numeric" value="${escapeHtml(d.session)}" />
               </div>
             </div>
 
             <div class="form-field full">
-              <label for="fMathTopic">📚 Môn Toán — Nội dung bài học (Cột D)</label>
-              <textarea id="fMathTopic" placeholder="VD: Bài 4: Phép cộng có nhớ...">${escapeHtml(d.mathTopic)}</textarea>
+              <label for="fMathTopic">Toán</label>
+              <textarea id="fMathTopic">${escapeHtml(d.mathTopic)}</textarea>
             </div>
             <div class="form-field">
-              <label for="fMathNote">Đánh giá / Lưu ý Toán (Cột E)</label>
-              <input id="fMathNote" type="text" value="${escapeHtml(d.mathNote)}" placeholder="Nhận xét buổi học..." />
+              <label for="fMathLevel">Toán • ✓</label>
+              <select id="fMathLevel">
+                ${['', 'Tốt', 'Khá', 'Cần giảng lại'].map((lv) => `<option value="${lv}" ${d.mathLevel === lv ? 'selected' : ''}>${lv === 'Cần giảng lại' ? 'Cần ôn' : (lv || '—')}</option>`).join('')}
+              </select>
             </div>
-            <div class="form-field" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <div>
-                <label for="fMathLevel">Mức độ Toán</label>
-                <select id="fMathLevel">
-                  ${['', 'Tốt', 'Khá', 'Cần giảng lại'].map((lv) => `<option value="${lv}" ${d.mathLevel === lv ? 'selected' : ''}>${lv || '—'}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label for="fMathHw">BTVN Toán</label>
-                <input id="fMathHw" type="text" value="${escapeHtml(d.mathHw)}" />
-              </div>
+            <div class="form-field">
+              <label for="fMathHw">Toán • BTVN</label>
+              <input id="fMathHw" type="text" value="${escapeHtml(d.mathHw)}" />
             </div>
+            <input id="fMathNote" type="hidden" value="${escapeHtml(d.mathNote)}" />
 
             <div class="form-field full">
-              <label for="fEngTopic">🌍 Tiếng Anh — Nội dung bài học (Cột L)</label>
-              <textarea id="fEngTopic" placeholder="VD: Unit 3: Foreign friends...">${escapeHtml(d.engTopic.replace(/^"|"$/g, ''))}</textarea>
+              <label for="fEngTopic">TA</label>
+              <textarea id="fEngTopic">${escapeHtml(d.engTopic.replace(/^"|"$/g, ''))}</textarea>
             </div>
             <div class="form-field">
-              <label for="fEngNote">Đánh giá / Lưu ý Anh (Cột M)</label>
-              <input id="fEngNote" type="text" value="${escapeHtml(d.engNote)}" placeholder="Nhận xét phát âm, từ vựng..." />
+              <label for="fEngLevel">TA • ✓</label>
+              <select id="fEngLevel">
+                ${['', 'Tốt', 'Khá', 'Cần giảng lại'].map((lv) => `<option value="${lv}" ${d.engLevel === lv ? 'selected' : ''}>${lv === 'Cần giảng lại' ? 'Cần ôn' : (lv || '—')}</option>`).join('')}
+              </select>
             </div>
-            <div class="form-field" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <div>
-                <label for="fEngLevel">Mức độ Anh</label>
-                <select id="fEngLevel">
-                  ${['', 'Tốt', 'Khá', 'Cần giảng lại'].map((lv) => `<option value="${lv}" ${d.engLevel === lv ? 'selected' : ''}>${lv || '—'}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label for="fEngHw">BTVN / Buổi sau</label>
-                <input id="fEngHw" type="text" value="${escapeHtml(d.engHw)}" />
-              </div>
+            <div class="form-field">
+              <label for="fEngHw">TA • BTVN</label>
+              <input id="fEngHw" type="text" value="${escapeHtml(d.engHw)}" />
             </div>
+            <input id="fEngNote" type="hidden" value="${escapeHtml(d.engNote)}" />
 
             <div class="modal-actions full" style="grid-column:1/-1;">
-              <button type="button" class="btn-soft" id="btnCancelModal">Hủy</button>
-              <button type="submit" class="btn-lime">Lưu nhật ký</button>
+              <button type="button" class="btn-soft" id="btnCancelModal">✕</button>
+              <button type="submit" class="btn-lime">✓</button>
             </div>
           </form>
         `);
@@ -3681,7 +3548,7 @@
             sheet: stName,
             row: targetRow,
             data: payloadData
-          }, 'Đã lưu nhật ký học tập');
+          }, '✓');
         });
       }
 
@@ -3699,57 +3566,51 @@
         };
 
         openModal(`
-          <div class="card-header" style="margin-bottom:14px;">
-            <div>
-              <h3 class="card-title" id="modalTitle">${itemObj ? 'Chỉnh sửa mục Checklist' : 'Thêm bài học vào Checklist (Q:AE)'}</h3>
-              <p class="card-subtitle">Tự động đồng bộ vào vùng công thức % và danh sách Cần ôn trên TRANG CHỦ</p>
-            </div>
+          <div class="card-header" style="margin-bottom:12px;">
+            <h3 class="card-title" id="modalTitle">${escapeHtml(chosen)} • ${subject === 'eng' ? 'TA' : 'Toán'}</h3>
           </div>
           <form id="chkForm" class="form-grid">
             <div class="form-field">
-              <label for="cStudent">Học sinh</label>
+              <label for="cStudent">RIO • BỐI • SURI</label>
               <select id="cStudent" ${itemObj ? 'disabled' : ''}>
                 ${studentTabs.map((s) => `<option value="${escapeHtml(s.title)}" ${s.title === chosen ? 'selected' : ''}>${escapeHtml(s.title)}</option>`).join('')}
               </select>
             </div>
             <div class="form-field">
-              <label for="cSubject">Môn học</label>
+              <label for="cSubject">Toán • TA</label>
               <select id="cSubject" ${itemObj ? 'disabled' : ''}>
-                <option value="math" ${subject === 'math' ? 'selected' : ''}>📚 Toán (Cột Q → W)</option>
-                <option value="eng" ${subject === 'eng' ? 'selected' : ''}>🌍 Tiếng Anh (Cột Y → AE)</option>
+                <option value="math" ${subject === 'math' ? 'selected' : ''}>Toán</option>
+                <option value="eng" ${subject === 'eng' ? 'selected' : ''}>TA</option>
               </select>
             </div>
             <div class="form-field">
-              <label for="cUnit">Số Bài / Unit</label>
-              <input id="cUnit" type="text" value="${escapeHtml(it.unit)}" placeholder="VD: 1 hoặc Unit 2" required />
+              <label for="cUnit">Bài / Unit</label>
+              <input id="cUnit" type="text" value="${escapeHtml(it.unit)}" required />
             </div>
             <div class="form-field">
-              <label for="cStatus">Trạng thái (loại trừ nhau)</label>
+              <label for="cStatus">Đã biết • Cần ôn</label>
               <select id="cStatus">
-                <option value="none" ${!it.known && !it.review ? 'selected' : ''}>Đang học / Sắp tới</option>
-                <option value="known" ${it.known ? 'selected' : ''}>✓ Đã biết (tự điền Ngày học)</option>
-                <option value="review" ${it.review ? 'selected' : ''}>! Cần ôn (hiện lên Trang chủ)</option>
+                <option value="none" ${!it.known && !it.review ? 'selected' : ''}>—</option>
+                <option value="known" ${it.known ? 'selected' : ''}>Đã biết</option>
+                <option value="review" ${it.review ? 'selected' : ''}>Cần ôn</option>
               </select>
             </div>
             <div class="form-field full">
-              <label for="cTitle">Tên bài học</label>
-              <input id="cTitle" type="text" value="${escapeHtml(it.title)}" placeholder="VD: Phép cộng có nhớ trong phạm vi 100" required />
+              <label for="cTitle">Bài X - Tên / Unit X - Tên</label>
+              <input id="cTitle" type="text" value="${escapeHtml(it.title)}" required />
             </div>
             <div class="form-field">
-              <label for="cLearnedDate">Ngày học</label>
-              <input id="cLearnedDate" type="text" value="${escapeHtml(it.learnedDate)}" placeholder="DD/MM/YY" />
+              <label for="cLearnedDate">DD/MM/YY (Đã biết)</label>
+              <input id="cLearnedDate" type="text" value="${escapeHtml(it.learnedDate)}" />
             </div>
             <div class="form-field">
-              <label for="cReviewDate">Ngày ôn</label>
-              <input id="cReviewDate" type="text" value="${escapeHtml(it.reviewDate)}" placeholder="DD/MM/YY" />
+              <label for="cReviewDate">DD/MM/YY (Cần ôn)</label>
+              <input id="cReviewDate" type="text" value="${escapeHtml(it.reviewDate)}" />
             </div>
-            <div class="form-field full">
-              <label for="cNote">Ghi chú ôn tập</label>
-              <input id="cNote" type="text" value="${escapeHtml(it.note)}" placeholder="Lưu ý lỗi sai thường gặp..." />
-            </div>
+            <input id="cNote" type="hidden" value="${escapeHtml(it.note)}" />
             <div class="modal-actions full">
-              <button type="button" class="btn-soft" id="btnChkCancel">Hủy</button>
-              <button type="submit" class="btn-lime">Lưu vào Checklist</button>
+              <button type="button" class="btn-soft" id="btnChkCancel">✕</button>
+              <button type="submit" class="btn-lime">✓</button>
             </div>
           </form>
         `);
@@ -3797,18 +3658,15 @@
             subject: subj,
             row: targetRow,
             data
-          }, 'Đã lưu mục Checklist');
+          }, '✓');
         });
       }
 
       function openGenericRowModal(tabObj, row1Based, fields, minRow) {
         const existingRow = row1Based ? (tabObj.rows[row1Based - 1] || []) : [];
         openModal(`
-          <div class="card-header" style="margin-bottom:14px;">
-            <div>
-              <h3 class="card-title" id="modalTitle">${row1Based ? `Chỉnh sửa dòng #${row1Based} — ${escapeHtml(tabObj.title)}` : `Thêm mới vào ${escapeHtml(tabObj.title)}`}</h3>
-              <p class="card-subtitle">Chỉ ghi vào các ô dữ liệu, không ghi đè công thức có sẵn</p>
-            </div>
+          <div class="card-header" style="margin-bottom:12px;">
+            <h3 class="card-title" id="modalTitle">${escapeHtml(tabObj.title)}</h3>
           </div>
           <form id="genForm" class="form-grid">
             ${fields.map((f, idx) => `
@@ -3818,8 +3676,8 @@
               </div>
             `).join('')}
             <div class="modal-actions full">
-              <button type="button" class="btn-soft" id="btnGenCancel">Hủy</button>
-              <button type="submit" class="btn-lime">Lưu dữ liệu</button>
+              <button type="button" class="btn-soft" id="btnGenCancel">✕</button>
+              <button type="submit" class="btn-lime">✓</button>
             </div>
           </form>
         `);
@@ -3841,38 +3699,25 @@
             action: 'updateCells',
             sheet: tabObj.title,
             updates
-          }, `Đã cập nhật ${tabObj.title}`);
+          }, '✓');
         });
       }
 
       function openSettingsModal() {
         openModal(`
           <div class="card-header" style="margin-bottom:12px;">
-            <div>
-              <h3 class="card-title" id="modalTitle">Kết nối Google Apps Script (SyncAPI.gs)</h3>
-              <p class="card-subtitle">Đồng bộ hai chiều an toàn với Google Sheet mà không ảnh hưởng onEdit/Menu</p>
-            </div>
-          </div>
-          <div style="background:var(--pastel-cream);border:1px solid var(--pastel-cream-border);padding:13px 15px;border-radius:16px;font-size:0.8rem;color:var(--pastel-cream-ink);margin-bottom:14px;line-height:1.5;">
-            <strong>Hướng dẫn 1 phút:</strong><br/>
-            1. Mở Google Sheet → <strong>Tiện ích mở rộng → Apps Script</strong>.<br/>
-            2. Bấm <strong>+ Thêm tệp → Tập lệnh</strong>, đặt tên <code>SyncAPI</code> và dán nội dung tệp <code>SyncAPI.gs</code>.<br/>
-            3. Bấm <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi dưới tên: <em>Tôi</em>, Quyền truy cập: <em>Bất kỳ ai</em>).<br/>
-            4. Dán URL <code>https://script.google.com/macros/s/.../exec</code> vào ô bên dưới.
+            <h3 class="card-title" id="modalTitle">SyncAPI.gs</h3>
           </div>
           <form id="settingsForm" class="form-grid">
             <div class="form-field full">
-              <label for="inpApiUrl">Google Apps Script Web App URL</label>
+              <label for="inpApiUrl">URL</label>
               <input id="inpApiUrl" type="url" value="${escapeHtml(apiUrl)}" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
             </div>
-            <div class="form-field full" style="font-size:0.79rem;color:var(--ink-secondary);">
-              Hàng đợi chưa đồng bộ trên thiết bị: <strong class="tabular">${syncQueue.length}</strong> thao tác.
-            </div>
             <div class="modal-actions full" style="justify-content:space-between;">
-              <button type="button" class="btn-soft" id="btnResetLocal">Khôi phục bản gốc</button>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn-soft" id="btnCloseSet">Đóng</button>
-                <button type="submit" class="btn-lime">Lưu & Đồng bộ ngay</button>
+              <button type="button" class="btn-soft" id="btnResetLocal" aria-label="Reset">↺</button>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-soft" id="btnCloseSet">✕</button>
+                <button type="submit" class="btn-lime">✓</button>
               </div>
             </div>
           </form>
@@ -3886,7 +3731,7 @@
           appState = JSON.parse(JSON.stringify(seedData));
           closeModal();
           renderAll();
-          showToast('Đã khôi phục dữ liệu mặc định từ Sheet');
+          showToast('✓');
         });
 
         document.getElementById('settingsForm').addEventListener('submit', async (e) => {
@@ -3902,7 +3747,7 @@
           if (apiUrl) {
             await pullFromGoogleSheet(false);
           } else {
-            showToast('Đã chuyển sang chế độ lưu cục bộ (Offline)');
+            showToast('Offline');
           }
         });
       }
