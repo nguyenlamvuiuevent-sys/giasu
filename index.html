@@ -1802,6 +1802,7 @@
       const STORAGE_STATE_KEY = 'giasu_hub_state_v1';
       const STORAGE_URL_KEY = 'giasu_hub_api_url_v1';
       const STORAGE_QUEUE_KEY = 'giasu_hub_queue_v1';
+      const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxzXXoJOujJrVO3DxKCSvsFIFl2MN9jhsDvUAb2y-E7WFCOLXy1OI8rGbKaerZ_xel7zA/exec';
       const STUDENT_META = {
         'RIO': { grade: 'Lớp 2', tone: 'tone-sky', color: '#67C3EC', subjects: 'Toán • Tiếng Việt • Tiếng Anh' },
         'BỐI': { grade: 'Lớp 4', tone: 'tone-lime', color: '#FCE89A', subjects: 'Toán • Tiếng Anh' },
@@ -1811,7 +1812,7 @@
       const seedData = JSON.parse(document.getElementById('seedDataScript').textContent);
 
       let appState = loadInitialState();
-      let apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || '').trim();
+      let apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_API_URL).trim();
       let syncQueue = loadQueue();
       let activeTab = 'TRANG CHỦ';
       let studentSubView = 'checklist'; // 'checklist' | 'logs'
@@ -3724,23 +3725,31 @@
         `);
 
         document.getElementById('btnCloseSet').addEventListener('click', closeModal);
-        document.getElementById('btnResetLocal').addEventListener('click', () => {
+        document.getElementById('btnResetLocal').addEventListener('click', async () => {
           localStorage.removeItem(STORAGE_STATE_KEY);
+          localStorage.removeItem(STORAGE_URL_KEY);
+          apiUrl = DEFAULT_API_URL;
           syncQueue = [];
           saveQueue();
           appState = JSON.parse(JSON.stringify(seedData));
           closeModal();
           renderAll();
-          showToast('✓');
+          if (apiUrl && navigator.onLine) {
+            await pullFromGoogleSheet(false);
+          } else {
+            showToast('✓');
+          }
         });
 
         document.getElementById('settingsForm').addEventListener('submit', async (e) => {
           e.preventDefault();
-          apiUrl = document.getElementById('inpApiUrl').value.trim();
-          if (apiUrl) {
+          const val = document.getElementById('inpApiUrl').value.trim();
+          if (val) {
+            apiUrl = val;
             localStorage.setItem(STORAGE_URL_KEY, apiUrl);
           } else {
             localStorage.removeItem(STORAGE_URL_KEY);
+            apiUrl = DEFAULT_API_URL;
           }
           closeModal();
           updateSyncUI();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'giasu-hub-v1';
+const CACHE_NAME = 'giasu-hub-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
